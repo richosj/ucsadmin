@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <title>공지사항 상세</title>
+</head>
+<body data-page="{{page}}">
+  <include src="header.html"></include>
+  <main id="content">
+    <div class="page-head">
+      <h1>{{title}}</h1>
+      <a href="./notices.html" class="more" data-list><i data-lucide="arrow-left"></i>목록으로</a>
+    </div>
+    <include src="notice-article.html"></include>
+    <div class="notice-actions">
+      <a href="./notices.html" class="krds-btn tertiary medium" data-list><i data-lucide="list"></i>목록</a>
+      <div data-edit>
+        <button id="delete-notice" class="krds-btn tertiary medium" aria-expanded="false" aria-controls="delete-area"><i data-lucide="trash-2"></i>삭제</button>
+        <a class="krds-btn primary medium" id="edit-notice"><i data-lucide="pencil"></i>수정</a>
+      </div>
+    </div>
+    <section class="panel delete-area" id="delete-area" hidden>
+      <div><h2>이 공지를 삭제하시겠습니까?</h2><p>본문과 첨부파일을 삭제하면 복구할 수 없습니다.</p></div>
+      <div>
+        <button class="krds-btn tertiary small" id="cancel-delete">취소</button>
+        <button class="krds-btn primary small" id="confirm-delete">삭제 확인</button>
+      </div>
+    </section>
+    <nav class="panel adjacent" aria-label="다른 공지사항">
+      <a id="previous"><span>이전 글</span><strong></strong></a>
+      <a id="next"><span>다음 글</span><strong></strong></a>
+    </nav>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/notice.js"></script>
+</body>
+</html>

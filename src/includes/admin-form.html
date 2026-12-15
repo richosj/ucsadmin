@@ -1,0 +1,16 @@
+<form class="panel person-form" id="record-form">
+  <div class="panel-head"><h2>관리자 정보</h2></div>
+  <div class="person-fields">
+    <include src="person.html"></include>
+    <label>상태<select name="status" class="krds-form-select medium">
+      <option>정상</option><option>이용정지</option>
+    </select></label>
+    <label>비밀번호<input type="password" name="password" class="krds-input medium" autocomplete="new-password" placeholder="8자 이상" minlength="8" maxlength="64" required></label>
+    <label>권한<select name="role" class="krds-form-select medium">
+      <option>운영관리자</option><option>조회 전용</option><option>최고관리자</option>
+    </select></label>
+  </div>
+  <p class="helper">최고관리자는 모든 메뉴를 관리합니다. 운영관리자는 회원과 콘텐츠를 관리하고, 조회 전용 관리자는 목록 조회와 파일 다운로드를 할 수 있습니다.</p>
+  <p class="helper" hidden id="protected">기본 체험 계정의 아이디, 비밀번호, 권한과 상태는 고정됩니다.</p>
+  <include src="save-actions.html"></include>
+</form>

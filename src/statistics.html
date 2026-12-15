@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <title>통계 분석</title>
+</head>
+<body data-page="{{page}}">
+  <include src="header.html"></include>
+  <main id="content">
+    <div class="page-head">
+      <h1>{{title}}</h1>
+      <include src="downloads.html"></include>
+    </div>
+    <include src="charts.html"></include>
+    <section class="panel" id="table">
+      <div class="panel-head"><h2>일별 통계</h2></div>
+      <div class="krds-table-wrap scroll">
+        <table class="tbl col data">
+          <caption>일별 방문자 수, 페이지뷰 및 방문자당 조회수</caption>
+          <thead><tr><th scope="col">날짜</th><th scope="col">방문자 수</th><th scope="col">페이지뷰</th><th scope="col">방문자당 조회수</th></tr></thead>
+          <tbody id="stat-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>

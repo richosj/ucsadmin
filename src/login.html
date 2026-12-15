@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <title>관리자 로그인</title>
+</head>
+<body data-page="login">
+  <main class="login">
+    <include src="brand.html"></include>
+    <section class="panel">
+      <h1>관리자 로그인</h1>
+      <p class="demo-help">화면 체험용입니다. 아래 체험 계정을 사용해 주세요.</p>
+      <form id="login" class="form-stack">
+        <label>아이디<input class="krds-input" name="login" placeholder="아이디를 입력하세요" required autocomplete="username"></label>
+        <div>
+          <label for="password">비밀번호</label>
+          <div class="password">
+            <input class="krds-input" type="password" name="password" id="password" placeholder="비밀번호를 입력하세요" autocomplete="current-password" required>
+            <button type="button" class="icon-btn" id="show-password" aria-label="비밀번호 표시" aria-pressed="false"><i data-lucide="eye"></i></button>
+          </div>
+        </div>
+        <div class="krds-form-check">
+          <input type="checkbox" id="remember">
+          <label for="remember">아이디 저장</label>
+        </div>
+        <p id="login-error" role="alert" hidden></p>
+        <button type="submit" class="krds-btn primary large">로그인</button>
+      </form>
+      <div class="demo">
+        <p><strong>체험 계정</strong><br>admin &nbsp; / &nbsp; admin1234</p>
+        <button class="krds-btn secondary small" id="fill">자동 입력</button>
+      </div>
+    </section>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/login.js"></script>
+</body>
+</html>

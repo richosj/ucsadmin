@@ -1,0 +1,35 @@
+<a class="skip" href="#content">본문 바로가기</a>
+<header class="topbar">
+  <div class="mast"><include src="brand.html"></include></div>
+  <button type="button" class="icon-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="true" aria-label="메뉴 접기"><i data-lucide="menu"></i></button>
+  <nav class="crumbs" aria-label="현재 경로">
+    <a href="./index.html" aria-label="홈"><i data-lucide="house"></i></a>
+    <i data-lucide="chevron-right"></i>
+    <span aria-current="page">{{title}}</span>
+  </nav>
+  <div class="utilities">
+    <div class="timer">
+      <i data-lucide="clock-3"></i><time id="remaining" aria-label="남은 로그인 시간">30:00</time>
+      <button type="button" id="extend">연장</button>
+    </div>
+    <div class="popup-wrap">
+      <button type="button" class="icon-btn" id="alarm" data-popup="alerts" aria-expanded="false" aria-label="알림"><i data-lucide="bell"></i></button>
+      <div class="popup" id="alerts" hidden>
+        <strong>알림</strong>
+        <div id="alert-list"></div>
+      </div>
+    </div>
+    <div class="popup-wrap">
+      <button type="button" class="profile" data-popup="account" aria-expanded="false" aria-label="내 계정 메뉴">
+        <span class="avatar"><i data-lucide="user-round"></i></span>
+        <span><b data-username>김관리</b> 님</span><i data-lucide="chevron-down"></i>
+      </button>
+      <div class="popup" id="account" hidden>
+        <strong data-role></strong>
+        <a href="./profile.html"><i data-lucide="user-round"></i>내 정보 수정</a>
+        <button type="button" data-logout><i data-lucide="log-out"></i>로그아웃</button>
+      </div>
+    </div>
+  </div>
+</header>
+<include src="sidebar.html"></include>

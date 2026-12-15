@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <title>관리자 상세</title>
+</head>
+<body data-page="{{page}}">
+  <include src="header.html"></include>
+  <main id="content">
+    <div class="page-head">
+      <h1>{{title}}</h1>
+      <a href="./admins.html" class="more" data-list><i data-lucide="arrow-left"></i>목록으로</a>
+    </div>
+    <section class="panel person-detail">
+      <div class="panel-head"><h2>관리자 정보</h2><span id="status"></span></div>
+      <dl>
+        <div><dt>이름</dt><dd data-field="name"></dd></div>
+        <div><dt>아이디</dt><dd data-field="login"></dd></div>
+        <div><dt>이메일</dt><dd data-field="email"></dd></div>
+        <div><dt>권한</dt><dd data-field="role"></dd></div>
+        <div><dt>등록일</dt><dd data-field="date"></dd></div>
+      </dl>
+    </section>
+    <include src="record-actions.html"></include>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/record.js"></script>
+</body>
+</html>

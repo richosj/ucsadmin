@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <title>회원 관리</title>
+</head>
+<body data-page="{{page}}">
+  <include src="header.html"></include>
+  <main id="content">
+    <div class="page-head">
+      <h1>{{title}}</h1>
+      <a href="./member-write.html" class="krds-btn primary medium" id="new" data-edit><i data-lucide="plus"></i>회원 등록</a>
+    </div>
+    <include src="search.html"></include>
+    <section class="panel list-panel">
+      <include src="list-head.html"></include>
+      <div class="krds-table-wrap scroll" tabindex="0" role="region" aria-label="회원 관리 목록">
+        <table class="tbl col data">
+          <caption>{{title}} 목록</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-key="id">번호</th>
+              <th scope="col" data-key="name">이름</th>
+              <th scope="col" data-key="login">아이디</th>
+              <th scope="col" data-key="email">이메일</th>
+              <th scope="col" data-key="date">가입일</th>
+              <th scope="col" data-key="status">상태</th>
+            </tr>
+          </thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+      <include src="paging.html"></include>
+    </section>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/list.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+@use 'sass:meta';
+@import 'krds-uiux/resources/css/component/output.css';
+@include meta.load-css('base');
+@include meta.load-css('layout');
+@include meta.load-css('dashboard');
+@include meta.load-css('pages');
+@include meta.load-css('notice');
+@include meta.load-css('record');

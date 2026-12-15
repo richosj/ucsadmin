@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <title>내 정보 수정</title>
+</head>
+<body data-page="{{page}}">
+  <include src="header.html"></include>
+  <main id="content">
+    <div class="page-head">
+      <h1>{{title}}</h1>
+      
+    </div>
+    <form class="panel form-stack preferences" id="profile">
+      <h2>관리자 정보</h2>
+      <label>아이디<input name="login" class="krds-input" readonly></label>
+      <label>권한<input name="role" class="krds-input" readonly></label>
+      <label>이름<input name="name" class="krds-input" maxlength="24" required></label>
+      <label>이메일<input type="email" name="email" class="krds-input" maxlength="100" required></label>
+      <div class="actions">
+        <a class="krds-btn tertiary medium" href="./index.html">취소</a>
+        <button class="krds-btn primary medium">저장</button>
+      </div>
+    </form>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/preferences.js"></script>
+</body>
+</html>

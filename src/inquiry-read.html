@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <title>문의 상세</title>
+</head>
+<body data-page="{{page}}">
+  <include src="header.html"></include>
+  <main id="content">
+    <div class="page-head">
+      <h1>{{title}}</h1>
+      <a href="./inquiries.html" class="more" data-list><i data-lucide="arrow-left"></i>목록으로</a>
+    </div>
+    <include src="question.html"></include>
+    <section class="panel reply-content">
+      <div class="panel-head"><h2>답변 내용</h2><span id="reply-meta"></span></div>
+      <div id="answer" class="rich-content"></div>
+    </section>
+    <include src="record-actions.html"></include>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/record.js"></script>
+</body>
+</html>

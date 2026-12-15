@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <title>문의 답변</title>
+</head>
+<body data-page="{{page}}">
+  <include src="header.html"></include>
+  <main id="content">
+    <div class="page-head">
+      <h1>{{title}}</h1>
+      <a href="./inquiries.html" class="more" data-list><i data-lucide="arrow-left"></i>목록으로</a>
+    </div>
+    <include src="question.html"></include>
+    <form class="panel reply-form" id="record-form">
+      <div class="panel-head">
+        <h2 id="body-label">답변 작성</h2>
+        <span id="length"></span>
+      </div>
+      <include src="rich-editor.html"></include>
+      <p id="input-error" class="required" role="alert" hidden></p>
+      <include src="save-actions.html"></include>
+    </form>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/record.js"></script>
+</body>
+</html>

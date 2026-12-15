@@ -1,0 +1,209 @@
+import { bindDownloads } from './exports.js'
+import { $, escape, number, badge, toast } from './ui.js'
+import { read, waiting } from './store.js'
+import { now } from './seed.js'
+
+// 날짜별 예시 통계 (방문자 수, 페이지뷰)
+const series = [
+  [2200, 3600],
+  [3045, 4100],
+  [2720, 3820],
+  [2840, 4510],
+  [3340, 4900],
+  [3240, 4600],
+  [3150, 5380],
+  [2800, 4500],
+  [2210, 3720],
+  [2680, 4010],
+  [3120, 4760],
+  [3240, 5500],
+  [2900, 4140],
+  [3420, 4760],
+  [2800, 4300],
+  [3410, 5280],
+  [2280, 3530],
+  [2760, 4100],
+  [3124, 4650],
+  [2950, 4410],
+  [3740, 5200],
+  [3240, 4800],
+  [2480, 3900],
+  [1840, 3160],
+  [2860, 4480],
+  [2370, 3840],
+  [3510, 5210],
+  [2780, 4270],
+  [3415, 4720],
+  [3842, 5680],
+].map(([users, views], i) => {
+  const date = new Date(now().slice(0, 10))
+  date.setUTCDate(date.getUTCDate() - 29 + i)
+  return [date.toISOString().slice(0, 10), users, views, (views / users).toFixed(2)]
+})
+function dashboard() {
+  const diff = (selector, n, previous) => {
+    const el = $(selector)
+    el.textContent = Math.abs((100 * (n - previous)) / previous).toFixed(1) + '%'
+    el.className = n < previous ? 'down' : n > previous ? 'up' : ''
+  }
+  const members = read('members').length
+  const notices = read('notices')
+  $('#member-count').textContent = number(members)
+  $('#notice-count').textContent = number(notices.length)
+  diff('#member-diff', members, 12338)
+  $('#notice-important').textContent = notices.filter((n) => n.status === '중요').length + '건'
+  diff('#inquiry-diff', waiting(), 15)
+  const date = now()
+  $('#as-of').textContent =
+    date.slice(0, 10).replaceAll('-', '. ') +
+    '. (' +
+    '일월화수목금토'[new Date(date.slice(0, 10)).getUTCDay()] +
+    ') ' +
+    date.slice(11) +
+    ' 기준'
+  for (const type of ['inquiries', 'notices']) {
+    $('#recent-' + type).innerHTML =
+      read(type)
+        .slice(0, 5)
+        .map(
+          (row) =>
+            '<li><a href="./' +
+            (type === 'notices' ? 'notice-read' : 'inquiry-read') +
+            '.html?id=' +
+            row.id +
+            '">' +
+            (row.status === '일반' ? '' : badge(row.status)) +
+            '<span class="subject">' +
+            escape(row.title) +
+            '</span>' +
+            (type === 'inquiries' ? '<span class="by">' + escape(row.author) + '</span>' : '') +
+            '<time>' +
+            row.date.replaceAll('-', '.') +
+            '</time></a></li>',
+        )
+        .join('') || '<li class="empty">등록된 내용이 없습니다.</li>'
+  }
+}
+if ($('#refresh')) {
+  dashboard()
+  $('#refresh').onclick = () => {
+    dashboard()
+    draw()
+    document.dispatchEvent(new Event('ucs:updated'))
+    toast('최신 현황을 불러왔습니다.')
+  }
+}
+
+const chart = $('#line-chart')
+const tip = $('.chart-tip')
+const range = () => series.slice(-Number($('#period').value))
+const rows = () =>
+  range()
+    .reverse()
+    .map(([date, users, views, avg]) => [date, users, views, avg])
+function draw() {
+  const data = range()
+  const w = chart.clientWidth,
+    h = chart.clientHeight
+  if (!w || !h) return
+  const x = (i) => 46 + (i * (w - 66)) / (data.length - 1)
+  const y = (n) => 12 + (1 - n / 6000) * (h - 46)
+  let markup = ''
+  for (let i = 0; i <= 6000; i += 1500) {
+    markup +=
+      '<text x="35" y="' +
+      (y(i) + 4) +
+      '" text-anchor="end">' +
+      number(i) +
+      '</text>' +
+      '<path stroke="#e2e8f0" stroke-dasharray="4 4" d="M46 ' +
+      y(i) +
+      ' H' +
+      (w - 18) +
+      '"/>'
+  }
+  const step = Math.ceil((data.length - 1) / Math.max(2, Math.floor((w - 66) / 49)))
+  data.forEach(([date], i) => {
+    if ((i % step === 0 && i <= data.length - 1 - step / 2) || i === data.length - 1)
+      markup +=
+        '<text x="' +
+        x(i) +
+        '" y="' +
+        (h - 5) +
+        '" text-anchor="middle">' +
+        date.slice(5).replace('-', '.') +
+        '</text>'
+  })
+  for (const [key, color] of [
+    [2, 'var(--teal)'],
+    [1, 'var(--blue)'],
+  ]) {
+    const points = data.map((d, i) => [x(i), y(d[key])])
+    const line = points.reduce((path, [cx, cy], i) => {
+      if (!i) return 'M' + cx + ',' + cy
+      const [px, py] = points[i - 1]
+      const dx = (cx - px) * 0.42
+      return path + ' C' + (px + dx) + ',' + py + ' ' + (cx - dx) + ',' + cy + ' ' + cx + ',' + cy
+    }, '')
+    markup +=
+      '<defs><linearGradient id="fade' +
+      key +
+      '" x2="0" y2="1"><stop stop-color="' +
+      color +
+      '" stop-opacity=".13"/><stop offset="1" stop-color="' +
+      color +
+      '" stop-opacity=".01"/></linearGradient></defs>' +
+      '<path d="' +
+      line +
+      ' V' +
+      y(0) +
+      ' H46Z" fill="url(#fade' +
+      key +
+      ')"/>' +
+      '<path d="' +
+      line +
+      '" fill="none" stroke="' +
+      color +
+      '" stroke-width="2.7"/>'
+    if (data.length < 20)
+      markup += points
+        .map(
+          ([cx, cy]) =>
+            '<circle cx="' +
+            cx +
+            '" cy="' +
+            cy +
+            '" r="4" stroke="' +
+            color +
+            '" stroke-width="2.4" fill="white"/>',
+        )
+        .join('')
+  }
+  chart.innerHTML = markup
+  tip.hidden = true
+  chart.onpointermove = (e) => {
+    const i = Math.max(
+      0,
+      Math.min(
+        data.length - 1,
+        Math.round(
+          ((e.clientX - chart.getBoundingClientRect().left - 46) / (w - 66)) * (data.length - 1),
+        ),
+      ),
+    )
+    const [date, u, v] = data[i]
+    tip.innerHTML =
+      '<b>' + date + '</b><br>방문자 수 ' + number(u) + '명<br>페이지뷰 ' + number(v) + '회'
+    tip.style.left = Math.min(x(i) + 10, w - 150) + 'px'
+    tip.hidden = false
+  }
+  chart.onpointerleave = () => (tip.hidden = true)
+  if ($('#stat-rows'))
+    $('#stat-rows').innerHTML = rows()
+      .map((row) => '<tr>' + row.map((v) => '<td>' + number(v) + '</td>').join('') + '</tr>')
+      .join('')
+}
+$('#period').onchange = draw
+new ResizeObserver(draw).observe(chart)
+if ($('#export'))
+  bindDownloads('일별 통계', () => [['날짜', '방문자 수', '페이지뷰', '방문자당 조회수'], ...rows()])

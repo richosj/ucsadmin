@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <title>시스템 설정</title>
+</head>
+<body data-page="{{page}}">
+  <include src="header.html"></include>
+  <main id="content">
+    <div class="page-head">
+      <h1>{{title}}</h1>
+      
+    </div>
+    <form class="panel form-stack preferences" id="settings">
+      <h2>기본 설정</h2>
+      <label>시스템 이름<input name="name" class="krds-input" maxlength="14" required></label>
+      <label>로그인 유지 시간
+        <select name="timeout" class="krds-form-select">
+          <option value="15">15분</option><option value="30">30분</option><option value="60">60분</option>
+        </select>
+      </label>
+      <div class="krds-form-toggle-switch">
+        <input type="checkbox" id="notification" name="notification">
+        <label for="notification"><span class="switch-toggle"><i></i></span>미답변 문의 알림</label>
+      </div>
+      <div class="actions">
+        <button type="reset" class="krds-btn tertiary medium">변경 취소</button>
+        <button class="krds-btn primary medium">저장</button>
+      </div>
+    </form>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/preferences.js"></script>
+</body>
+</html>

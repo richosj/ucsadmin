@@ -1,0 +1,47 @@
+<form id="notice-form" class="panel">
+  <div class="panel-head">
+    <h2>공지 정보</h2>
+    <span><b class="required">*</b> 필수 입력</span>
+  </div>
+  <div class="notice-fields">
+    <div>
+      <label for="notice-type">구분</label>
+      <select class="krds-form-select medium" name="status" id="notice-type">
+        <option>일반</option>
+        <option>중요</option>
+      </select>
+    </div>
+    <div>
+      <label for="subject">제목 <b class="required">*</b></label>
+      <input name="title" id="subject" class="krds-input medium" placeholder="공지사항 제목을 입력하세요" maxlength="100" required>
+    </div>
+  </div>
+  <div class="editor-label">
+    <span id="body-label">내용 <b class="required">*</b></span>
+    <span id="length">0 / 10,000자</span>
+  </div>
+  <include src="rich-editor.html"></include>
+  <p class="input-error" id="input-error" role="alert" hidden></p>
+  <div class="attachments">
+    <label for="files">첨부파일</label>
+    <div>
+      <input type="file" id="files" multiple class="sr-only">
+      <button type="button" id="attach" class="krds-btn small tertiary"><i data-lucide="paperclip"></i>파일 선택</button>
+      <span class="helper">최대 5개, 파일당 10MB 이하</span>
+    </div>
+    <ul id="uploads"></ul>
+  </div>
+  <div class="notice-actions">
+    <button type="button" id="preview" class="krds-btn secondary medium"><i data-lucide="eye"></i>미리보기</button>
+    <div>
+      <a id="cancel" class="krds-btn tertiary medium" href="./notices.html">취소</a>
+      <button type="submit" class="krds-btn primary medium" id="save-notice">등록</button>
+    </div>
+  </div>
+</form>
+<section id="preview-area" hidden>
+  <include src="notice-article.html"></include>
+  <div class="notice-actions">
+    <button type="button" id="return-edit" class="krds-btn secondary medium"><i data-lucide="arrow-left"></i>작성 화면으로</button>
+  </div>
+</section>
