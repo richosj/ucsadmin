@@ -63,13 +63,16 @@ for (const width of [1280, 360]) {
     const reports = {}
     const failures = []
     page.on('pageerror', (e) => failures.push(e.message))
-    for (const file of pages) {
+    // 두 진입 페이지와 로그인을 한 번씩, 공용 화면은 두 배치에서 모두 검사한다.
+    const shared = pages.filter((file) => !['index.html', 'top.html', 'login.html'].includes(file))
+    for (const file of ['index.html', ...shared, 'top.html', ...shared, 'login.html']) {
       await page.goto('/' + file + (/-(read|edit|reply)\.html$/.test(file) ? '?id=1' : ''))
       await expect(page.locator('body')).toHaveAttribute('data-page', file.split('.')[0])
       await expect(page.locator('h1')).toBeVisible()
       if (file === 'inquiry-reply.html')
         await expect(page.locator('#rich-body .ql-editor')).toBeVisible()
-      reports[file] = await scan(page)
+      const layout = await page.locator('body').getAttribute('data-layout')
+      reports[(layout || 'login') + '/' + file] = await scan(page)
     }
     await testInfo.attach('audit-' + width + '.json', {
       body: JSON.stringify(reports, null, 2),
@@ -86,6 +89,8 @@ for (const width of [1280, 360]) {
       width,
       pages.length,
       'pages,',
+      Object.keys(reports).length,
+      'views,',
       errors.length,
       'with issues,',
       Object.values(reports).reduce((a, r) => a + r.issues.length, 0),
@@ -175,4 +180,38 @@ test('로그인 오류 안내 연결 및 정정', async ({ page }) => {
   await page.locator('#fill').press('Enter')
   await expect(page.locator('#password')).not.toHaveAttribute('aria-invalid', 'true')
   await expect(page.locator('#login-error')).toBeHidden()
+})
+
+test('상단 4단계 메뉴와 모바일 전환 후 키보드 탐색', async ({ page }) => {
+  await page.addInitScript({ path: 'node_modules/axe-core/axe.min.js' })
+  await page.goto('/top.html')
+  const system = page.locator('[aria-controls=nav-system]')
+  await expect(page.locator('#nav-system')).toBeHidden()
+  await expect(system).toBeVisible()
+  await system.focus()
+  await expect(system).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(page.locator('#nav-system a').first()).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('ArrowDown')
+  await expect(page.locator('[aria-controls=nav-history]')).toBeFocused()
+  for (const key of ['ArrowRight', 'ArrowRight', 'ArrowDown', 'Enter', 'ArrowRight'])
+    await page.keyboard.press(key)
+  await expect(page.locator('#nav-access a').first()).toBeFocused()
+  expect((await scan(page)).issues).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect(system).toBeFocused()
+  await expect(page.locator('#nav-system')).toBeHidden()
+  await system.press('Enter')
+  await page.locator('#nav-access a').first().press('Enter')
+  await expect(page.locator('#search [name=status]')).toHaveValue('로그인')
+  await expect(page.locator('#records [data-field=action]').first()).toHaveText('로그인')
+  await expect(system).toHaveClass(/on-path/)
+  await page.setViewportSize({ width: 360, height: 740 })
+  await expect(page.getByRole('button', { name: '메뉴 열기' })).toBeVisible()
+  await page.locator('#menu-btn').press('Enter')
+  await expect(page.locator('#nav-access [aria-current]')).toBeFocused()
+  expect((await scan(page)).issues).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#menu-btn')).toBeFocused()
 })

@@ -51,7 +51,8 @@ form.onsubmit = async (e) => {
   log('로그인', '관리자 시스템')
   const next = sessionStorage.getItem('ucs.next')
   sessionStorage.removeItem('ucs.next')
+  const home = sessionStorage.getItem('ucs.layout') === 'top' ? './top.html' : './index.html'
   location.replace(
-    next && /^\/[\w./-]+\.html(\?.*)?$/.test(next) && !next.startsWith('//') ? next : './index.html',
+    next && /^\/[\w./-]+\.html(\?.*)?$/.test(next) && !next.startsWith('//') ? next : home,
   )
 }

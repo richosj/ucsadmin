@@ -1,0 +1,28 @@
+<main id="content">
+  <div class="page-head">
+    <h1>{{title}}</h1>
+    <div class="as-of">
+      <i data-lucide="calendar-days"></i><time id="as-of"></time>
+      <button type="button" class="icon-btn" id="refresh" aria-label="새로고침" title="새로고침"><i data-lucide="refresh-cw"></i></button>
+    </div>
+  </div>
+  <include src="metrics.html"></include>
+  <include src="charts.html"></include>
+  <div class="split latest">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>최근 문의</h2>
+        <a class="more" href="./inquiries.html">더보기<span class="sr-only"> 최근 문의</span><i data-lucide="chevron-right"></i></a>
+      </div>
+      <ul id="recent-inquiries"></ul>
+    </section>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>공지사항</h2>
+        <a class="more" href="./notices.html">더보기<span class="sr-only"> 공지사항</span><i data-lucide="chevron-right"></i></a>
+      </div>
+      <ul id="recent-notices"></ul>
+    </section>
+  </div>
+  <include src="work-overview.html"></include>
+</main>

@@ -1,6 +1,6 @@
 # UCS Admin 퍼블리싱 인수인계
 
-[공개 미리보기](https://richosj.github.io/ucsadmin-demo/) · [로그인](https://richosj.github.io/ucsadmin-demo/login.html) · [컴포넌트 가이드](https://richosj.github.io/ucsadmin-demo/guide.html)
+[좌측 트리형](https://richosj.github.io/ucsadmin-demo/) · [상단 드롭다운형](https://richosj.github.io/ucsadmin-demo/top.html) · [로그인](https://richosj.github.io/ucsadmin-demo/login.html) · [컴포넌트 가이드](https://richosj.github.io/ucsadmin-demo/guide.html)
 
 소스는 [ucsadmin](https://github.com/richosj/ucsadmin)에, 빌드 결과는 [ucsadmin-demo](https://github.com/richosj/ucsadmin-demo)에 있습니다. GitHub Pages는 ucsadmin-demo 저장소의 main 브랜치에서 배포합니다.
 
@@ -8,7 +8,7 @@ Vite 기반 다중 페이지 프로젝트입니다. 페이지 구조는 HTML로 
 
 ## 실행
 
-Node.js 20.19.0과 npm 10.8.2에서 확인했습니다. 압축을 해제하고 package.json이 있는 폴더에서 실행하세요.
+Node.js 20.19.0과 npm 10.8.2에서 확인했습니다. package.json이 있는 폴더에서 실행하세요.
 
 ```sh
 npm ci
@@ -18,7 +18,7 @@ npm run dev
 터미널에 표시되는 로컬 주소로 접속합니다. 기본 주소는 [대시보드](http://localhost:5173/), [로그인](http://localhost:5173/login.html), [컴포넌트 가이드](http://localhost:5173/guide.html)입니다. 모듈과 웹 스토리지 사용을 위해 HTTP 서버로 열어 주세요.
 
 - 체험 계정은 `admin` / `admin1234`입니다. 로그인 화면에서 **자동 입력**을 누를 수 있습니다.
-- 처음 루트 주소로 접속할 때는 대시보드를 바로 확인할 수 있습니다. 로그인 페이지를 먼저 열거나 로그아웃한 뒤에는 로그인 절차를 거칩니다.
+- 처음 루트 주소 또는 top.html로 접속할 때는 대시보드를 바로 확인할 수 있습니다. 로그인 페이지를 먼저 열거나 로그아웃한 뒤에는 로그인 절차를 거칩니다.
 - 브라우저 탭별 로그인 시간은 기본 30분입니다. 우측 상단 **연장**을 누르면 설정된 시간으로 돌아갑니다.
 - 데모 변경 사항은 해당 브라우저의 localStorage에 남고, 첨부파일은 IndexedDB에 저장됩니다. 별도 시크릿 창에서 새 데이터로 확인할 수 있습니다.
 - 화면 시연용입니다. 실제 개인정보나 운영용 비밀번호를 입력하지 마세요.
@@ -33,7 +33,7 @@ npm run preview
 npm test
 ```
 
-`dist/` 아래에 독립 HTML 22개와 정적 자산이 생성됩니다. 정적 웹 서버의 하위 경로에도 배치할 수 있도록 상대 경로를 사용합니다. 편집할 때는 `src/`를 수정하고 다시 빌드하세요.
+`dist/` 아래에 독립 HTML 23개와 정적 자산이 생성됩니다. 정적 웹 서버의 하위 경로에도 배치할 수 있도록 상대 경로를 사용합니다. 편집할 때는 `src/`를 수정하고 다시 빌드하세요.
 
 테스트는 빌드 결과를 4188 포트에서 실행합니다. Windows에서 기본 브라우저는 Edge입니다. 다른 OS에서 Playwright 브라우저가 없으면 `npx playwright install chromium` 실행 후 테스트하세요.
 
@@ -41,7 +41,8 @@ npm test
 
 | 파일 | 기능 |
 | --- | --- |
-| src/index.html | 요약 지표, 방문 통계, 접속 기기, 최근 문의, 공지사항 |
+| src/index.html | 좌측 트리형 대시보드. 요약 지표, 방문·기기 통계, 최근 문의·공지, 문의 처리율, 권한별 바로가기, 최근 활동 |
+| src/top.html | 상단 드롭다운형 대시보드. 같은 본문과 메뉴를 사용 |
 | src/login.html | 로그인, 아이디 저장, 비밀번호 표시, 입력 오류 |
 | src/members.html | 회원 검색, 상태 필터, 엑셀·CSV |
 | src/member-read.html · member-write.html · member-edit.html | 회원 상세, 삭제, 등록, 수정 |
@@ -56,9 +57,17 @@ npm test
 | src/logs.html | 최근 활동 500건 조회 및 검색 |
 | src/settings.html | 시스템 이름, 로그인 유지 시간, 문의 알림 |
 | src/profile.html | 로그인한 관리자 이름과 이메일 수정 |
-| src/guide.html | 컴포넌트 예제 16개, 분류와 클래스 검색, HTML 보기·복사 |
+| src/guide.html | 컴포넌트 예제 17개, 분류와 클래스 검색, HTML 보기·복사 |
 
 목록의 이름 또는 제목을 누르면 상세 페이지로 이동합니다. 등록과 수정은 별도 HTML을 사용하고, 삭제 확인은 상세 화면 안에서 진행합니다. 상세에서 목록으로 돌아올 때 검색 조건과 페이지 번호를 유지합니다. 최고관리자는 모든 메뉴, 운영관리자는 회원 및 콘텐츠 관련 기능, 조회 전용 관리자는 목록 조회 및 엑셀·CSV 다운로드를 시연할 수 있습니다. 기본 체험 계정의 아이디·비밀번호·권한·상태는 고정했습니다.
+
+## 메뉴 배치와 단계 추가
+
+- 대시보드에서 **좌측형**과 **상단형** 버튼으로 두 HTML 사이를 이동합니다. 다른 화면에서는 작성 중인 입력을 유지한 채 배치만 전환합니다. 선택한 배치와 펼친 항목은 탭별로 기억합니다. 900px 이하에서는 메뉴 버튼을 누르면 좌측형은 옆에서, 상단형은 헤더 아래에서 열립니다.
+- [공통 메뉴](src/includes/sidebar.html) 하나에서 두 배치를 수정합니다. 최상위는 링크 또는 펼침 버튼으로 구성합니다. 버튼의 `aria-controls`에는 같은 항목의 하위 목록 ID를 지정하고, `aria-expanded="false"`인 하위 목록에는 `hidden`을 붙입니다. 최상위 그룹에는 제목과 목록을 담는 `.nav-panel`을 두고, 그 아래는 중첩된 `ul`을 사용합니다.
+- 3단계는 회원 관리 → 상태별 조회 → 휴면 회원에서, 4단계는 시스템 관리 → 활동 이력 → 접속 이력 → 로그인 이력에서 확인할 수 있습니다. [KRDS 메인 메뉴 지침](https://www.krds.go.kr/html/site/component/component_03_02.html)은 최대 3수준을 권장합니다. 4단계는 내부 관리자용 확장 예시입니다. 상단에는 드롭다운 하나만 열고, 깊은 단계는 같은 영역 안에서 펼칩니다.
+- [메뉴 동작](src/js/navigation.js)과 [메뉴 스타일](src/scss/_navigation.scss)을 분리했습니다. `data-edit`는 편집 가능 계정, `data-super`는 최고관리자용 항목입니다. 메뉴를 숨길 때는 해당 `li`에 표시합니다. 접근 권한은 실제 서비스의 서버에서도 검증해야 합니다.
+- 공통 본문은 [dashboard.html](src/includes/dashboard.html)과 [work-overview.html](src/includes/work-overview.html)입니다. 첫 실행 시 공지 18건, 문의 27건, 활동 이력 43건을 생성한 뒤 체험 로그인부터 새 이력을 남깁니다. 기존 브라우저에서 작성한 데이터는 그대로 두므로 새 예시는 별도 시크릿 창에서 볼 수 있습니다.
 
 ## 페이지 추가와 include
 
@@ -112,6 +121,6 @@ npm test
 
 ## 출처
 
-- 행정안전부 [대한민국 디자인 시스템 KRDS](https://www.krds.go.kr/) 및 [KRDS HTML Component Kit](https://github.com/KRDS-uiux/krds-uiux) 1.1.0의 디자인 토큰, Pretendard GOV 글꼴, 버튼, 입력, 선택, 배지, 표, 아코디언 등을 사용했습니다. 공식 마크업 예시는 `node_modules/krds-uiux/html/code/`에 있습니다.
+- 행정안전부 [대한민국 디자인 시스템 KRDS](https://www.krds.go.kr/) 및 [KRDS HTML Component Kit](https://github.com/KRDS-uiux/krds-uiux) 1.1.0의 디자인 토큰, 태극기 아이콘(ico_flag.svg), Pretendard GOV 글꼴, 버튼, 입력, 선택, 배지, 표, 아코디언 등을 사용했습니다. 공식 마크업 예시는 `node_modules/krds-uiux/html/code/`에 있습니다.
 - 아이콘은 [Lucide](https://lucide.dev/)를 사용했습니다. 출처 자료는 `src/public/licenses/`에 포함되어 있습니다.
 - 서식 편집기에는 [Quill](https://quilljs.com/), 엑셀 다운로드에는 [write-excel-file](https://www.npmjs.com/package/write-excel-file)을 사용했습니다. 두 기능은 관리자 화면용 확장 예제입니다.

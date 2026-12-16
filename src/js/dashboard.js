@@ -1,6 +1,6 @@
 import { bindDownloads } from './exports.js'
-import { $, escape, number, badge, toast } from './ui.js'
-import { read, waiting } from './store.js'
+import { $, $$, escape, number, badge, toast } from './ui.js'
+import { read, canEdit } from './store.js'
 import { now } from './seed.js'
 
 // 날짜별 예시 통계 (방문자 수, 페이지뷰)
@@ -52,11 +52,13 @@ function dashboard() {
   }
   const members = read('members').length
   const notices = read('notices')
+  const inquiries = read('inquiries')
+  const pending = inquiries.filter((item) => !item.reply)
   $('#member-count').textContent = number(members)
   $('#notice-count').textContent = number(notices.length)
   diff('#member-diff', members, 12338)
   $('#notice-important').textContent = notices.filter((n) => n.status === '중요').length + '건'
-  diff('#inquiry-diff', waiting(), 15)
+  diff('#inquiry-diff', pending.length, 15)
   const date = now()
   $('#as-of').textContent =
     date.slice(0, 10).replaceAll('-', '. ') +
@@ -65,9 +67,9 @@ function dashboard() {
     ') ' +
     date.slice(11) +
     ' 기준'
-  for (const type of ['inquiries', 'notices']) {
+  for (const [type, items] of Object.entries({ inquiries, notices })) {
     $('#recent-' + type).innerHTML =
-      read(type)
+      items
         .slice(0, 5)
         .map(
           (row) =>
@@ -87,7 +89,47 @@ function dashboard() {
         )
         .join('') || '<li class="empty">등록된 내용이 없습니다.</li>'
   }
+  workOverview(inquiries.length, pending)
 }
+
+function workOverview(total, pending) {
+  const done = total - pending.length
+  const rate = total ? Math.round((done / total) * 1000) / 10 : 0
+  $('#question-total').textContent = number(total)
+  $('#replied-count').textContent = number(done)
+  $('#pending-count').textContent = number(pending.length)
+  $('#reply-rate').textContent = total ? rate + '%' : '집계 전'
+  $('#reply-bar').style.width = rate + '%'
+
+  const oldest = pending.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id)[0]
+  $('#next-inquiry').hidden = !oldest
+  $('#no-pending').hidden = !!oldest
+  if (oldest) {
+    const params = new URLSearchParams({ id: oldest.id, status: '답변대기' })
+    $('#oldest-date').dateTime = oldest.date
+    $('#oldest-date').textContent = oldest.date.replaceAll('-', '.')
+    $('#oldest-question').textContent = oldest.title
+    $('#oldest-question').href = './inquiry-read.html?' + params
+    $('#reply-now').href = './inquiry-reply.html?' + params
+  }
+  for (const link of $$('.shortcuts [data-view-only]')) link.hidden = !!canEdit
+
+  const logs = read('logs').slice(0, 3)
+  $('#no-work').hidden = logs.length > 0
+  $('#recent-work').innerHTML = logs
+    .map(({ date, action, author, target }) => {
+      const datetime = escape(date.replace(' ', 'T'))
+      const query = new URLSearchParams({ status: action })
+      return `<li>
+        <time datetime="${datetime}">${escape(date.replaceAll('-', '.'))}</time>
+        <a href="./logs.html?${query}">${escape(action)}<span class="sr-only"> 이력 보기</span></a>
+        <span>${escape(target)}</span>
+        <span>${escape(author)}</span>
+      </li>`
+    })
+    .join('')
+}
+
 if ($('#refresh')) {
   dashboard()
   $('#refresh').onclick = () => {

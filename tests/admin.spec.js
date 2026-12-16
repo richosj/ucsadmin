@@ -33,6 +33,7 @@ test('모든 화면과 모바일 폭 확인', async ({ page }) => {
   })
   for (const path of [
     'index',
+    'top',
     'members',
     'member-write',
     'member-read',
@@ -139,6 +140,12 @@ test('설정 저장 및 조회 전용 권한', async ({ page }) => {
   await page.click('button[type=submit]')
   await expect(page.locator('h1')).toHaveText('대시보드')
   await expect(page.locator('[data-super]:visible')).toHaveCount(0)
+  await expect(page.locator('.shortcuts [data-edit]:visible')).toHaveCount(0)
+  await expect(page.locator('.shortcuts [data-view-only]:visible')).toHaveCount(2)
+  await page.click('[data-layout-choice=top]')
+  await page.click('[aria-controls=nav-system]')
+  await expect(page.locator('#nav-system [data-super]:visible')).toHaveCount(0)
+  await expect(page.locator('#nav-system a[href="./profile.html"]')).toBeVisible()
   await page.goto('/members.html')
   await expect(page.locator('#new')).toBeHidden()
   await page.locator('.link-cell').first().click()

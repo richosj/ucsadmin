@@ -8,6 +8,10 @@
     <span aria-current="page">{{title}}</span>
   </nav>
   <div class="utilities">
+    <div class="layout-switch" role="group" aria-label="메뉴 배치">
+      <button type="button" data-layout-choice="side" aria-pressed="false"><i data-lucide="panel-left"></i>좌측형</button>
+      <button type="button" data-layout-choice="top" aria-pressed="false"><i data-lucide="panel-top"></i>상단형</button>
+    </div>
     <div class="timer">
       <i data-lucide="clock-3"></i><span class="sr-only">남은 로그인 시간</span><span id="remaining" role="timer">30:00</span>
       <button type="button" id="extend" aria-label="로그인 시간 연장">연장</button>

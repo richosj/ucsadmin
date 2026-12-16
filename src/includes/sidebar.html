@@ -1,18 +1,72 @@
 <div class="scrim" hidden></div>
-<aside class="sidebar" id="sidebar">
+<div class="sidebar" id="sidebar">
   <nav aria-label="주 메뉴">
-    <a href="./index.html" data-nav><i data-lucide="layout-dashboard"></i>대시보드</a>
-    <h2>서비스 관리</h2>
-    <a href="./members.html" data-nav><i data-lucide="users"></i>회원 관리</a>
-    <a href="./notices.html" data-nav><i data-lucide="megaphone"></i>공지사항</a>
-    <a href="./inquiries.html" data-nav><i data-lucide="messages-square"></i>문의 관리<span class="badge-count" data-waiting></span></a>
-    <a href="./statistics.html" data-nav><i data-lucide="chart-no-axes-combined"></i>통계 분석</a>
-    <h2>시스템 관리</h2>
-    <a href="./admins.html" data-nav data-super><i data-lucide="shield-check"></i>관리자 및 권한</a>
-    <a href="./logs.html" data-nav><i data-lucide="history"></i>활동 이력</a>
-    <a href="./settings.html" data-nav data-super><i data-lucide="settings"></i>시스템 설정</a>
-    <div class="nav-divider" role="separator"></div>
-    <a href="./guide.html" data-nav><i data-lucide="book-open"></i>컴포넌트 가이드</a>
+    <ul class="nav-tree">
+      <li><a href="./index.html" data-nav data-home><i data-lucide="layout-dashboard"></i>대시보드</a></li>
+      <li>
+        <button type="button" aria-controls="nav-members" aria-expanded="true"><i data-lucide="users"></i>회원 관리</button>
+        <div class="nav-panel" id="nav-members">
+          <h2>회원 관리</h2>
+          <ul>
+            <li><a href="./members.html" data-nav>회원 목록</a></li>
+            <li data-edit><a href="./member-write.html" data-nav>회원 등록</a></li>
+            <li>
+              <button type="button" aria-controls="nav-status" aria-expanded="false">상태별 조회</button>
+              <ul id="nav-status" hidden>
+                <li><a href="./members.html?status=정상" data-nav>정상 회원</a></li>
+                <li><a href="./members.html?status=휴면" data-nav>휴면 회원</a></li>
+                <li><a href="./members.html?status=이용정지" data-nav>이용정지 회원</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <button type="button" aria-controls="nav-service" aria-expanded="true"><i data-lucide="folder-open"></i>콘텐츠 관리</button>
+        <div class="nav-panel" id="nav-service">
+          <h2>콘텐츠 관리</h2>
+          <ul>
+            <li><a href="./notices.html" data-nav>공지사항</a></li>
+            <li data-edit><a href="./notice-write.html" data-nav>공지 등록</a></li>
+            <li><a href="./inquiries.html" data-nav>문의 관리<span class="badge-count" data-waiting></span></a></li>
+            <li>
+              <button type="button" aria-controls="nav-inquiries" aria-expanded="false">답변 상태별 조회</button>
+              <ul id="nav-inquiries" hidden>
+                <li><a href="./inquiries.html?status=답변대기" data-nav>답변 대기</a></li>
+                <li><a href="./inquiries.html?status=답변완료" data-nav>답변 완료</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="./statistics.html" data-nav><i data-lucide="chart-no-axes-combined"></i>통계 분석</a></li>
+      <li>
+        <button type="button" aria-controls="nav-system" aria-expanded="false"><i data-lucide="settings"></i>시스템 관리</button>
+        <div class="nav-panel" id="nav-system" hidden>
+          <h2>시스템 관리</h2>
+          <ul>
+            <li data-super><a href="./admins.html" data-nav>관리자 및 권한</a></li>
+            <li data-super><a href="./admin-write.html" data-nav>관리자 등록</a></li>
+            <li>
+              <button type="button" aria-controls="nav-history" aria-expanded="false">활동 이력</button>
+              <ul id="nav-history" hidden>
+                <li><a href="./logs.html" data-nav>전체 이력</a></li>
+                <li>
+                  <button type="button" aria-controls="nav-access" aria-expanded="false">접속 이력</button>
+                  <ul id="nav-access" hidden>
+                    <li><a href="./logs.html?status=로그인" data-nav>로그인 이력</a></li>
+                    <li><a href="./logs.html?status=로그아웃" data-nav>로그아웃 이력</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li data-super><a href="./settings.html" data-nav>시스템 설정</a></li>
+            <li><a href="./profile.html" data-nav>내 정보 수정</a></li>
+          </ul>
+        </div>
+      </li>
+      <li><a href="./guide.html" data-nav><i data-lucide="book-open"></i>컴포넌트 가이드</a></li>
+    </ul>
   </nav>
   <button type="button" class="logout" data-logout><i data-lucide="log-out"></i>로그아웃</button>
-</aside>
+</div>

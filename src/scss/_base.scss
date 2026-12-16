@@ -10,7 +10,7 @@
 :root {
   --krds-light-color-button-primary-fill: var(--krds-color-light-primary-60);
   --krds-light-color-button-primary-fill-hover: var(--krds-color-light-primary-70);
-  --side: 240px;
+  --side: 252px;
   --bar: 72px;
   --gap: 22px;
   --pad: 26px;
@@ -180,14 +180,14 @@ h2 {
 }
 @media (max-width: 1200px) {
   :root {
-    --side: 212px;
+    --side: 226px;
     --gap: 16px;
     --pad: 20px;
   }
 }
 @media (max-width: 900px) {
   :root {
-    --side: 238px;
+    --side: min(86vw, 285px);
     --bar: 62px;
   }
 }

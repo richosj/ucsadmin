@@ -26,19 +26,11 @@ export default defineConfig({
         order: 'pre',
         handler(html, ctx) {
           const page = basename(ctx.filename, '.html')
-          const menu =
-            { notice: 'notices', member: 'members', admin: 'admins', inquiry: 'inquiries' }[
-              page.split('-')[0]
-            ] || page
           const title = html.match(/<title>(.*?)<\/title>/)?.[1] ?? ''
           return includeHtml(html)
             .replace('<main id="content">', '<main id="content" tabindex="-1">')
             .replaceAll('{{page}}', page)
             .replaceAll('{{title}}', title)
-            .replace(
-              'href="./' + menu + '.html" data-nav',
-              'href="./' + menu + '.html" aria-current="page" data-nav',
-            )
         },
       },
       handleHotUpdate({ file, server }) {

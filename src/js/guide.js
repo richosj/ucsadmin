@@ -1,6 +1,7 @@
 import { createEditor } from './editor.js'
 import { bindDownloads } from './exports.js'
 import editorHTML from '../includes/rich-editor.html?raw'
+import navHTML from '../includes/sidebar.html?raw'
 import downloadsHTML from '../includes/downloads.html?raw'
 import { $, $$, toast, confirmAction } from './ui.js'
 
@@ -12,9 +13,11 @@ for (const sample of samples) {
       ? '<span id="body-label">내용</span><span id="length"></span>\n' +
         editorHTML +
         '\n<p hidden id="input-error"></p>'
-      : preview.id === 'sample-download'
-        ? downloadsHTML
-        : preview.innerHTML.trim().replace(/\n {10}/g, '\n')
+      : preview.id === 'sample-navigation'
+        ? navHTML
+        : preview.id === 'sample-download'
+          ? downloadsHTML
+          : preview.innerHTML.trim().replace(/\n {10}/g, '\n')
   const pre = $('pre', sample)
   $('code', pre).textContent = source
   const show = $('.show-code', sample)

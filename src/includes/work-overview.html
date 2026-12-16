@@ -1,0 +1,41 @@
+<div class="split work-overview">
+  <section class="panel handling">
+    <div class="panel-head">
+      <h2>문의 처리 현황</h2>
+      <a class="more" href="./inquiries.html">전체 <span id="question-total"></span>건<i data-lucide="chevron-right"></i></a>
+    </div>
+    <p class="reply-rate">답변 완료율 <strong id="reply-rate"></strong></p>
+    <div class="reply-track" aria-hidden="true"><span id="reply-bar"></span></div>
+    <div class="reply-totals">
+      <a href="./inquiries.html?status=답변완료">답변 완료 <b id="replied-count"></b>건</a>
+      <a href="./inquiries.html?status=답변대기">답변 대기 <b id="pending-count"></b>건</a>
+    </div>
+    <div class="next-inquiry" id="next-inquiry" hidden>
+      <div>
+        <p>가장 오래된 미답변 문의 · <time id="oldest-date"></time></p>
+        <a id="oldest-question"></a>
+      </div>
+      <a class="krds-btn secondary small" id="reply-now" data-edit>답변 작성<i data-lucide="pencil"></i></a>
+    </div>
+    <p class="no-pending" id="no-pending" hidden>답변을 기다리는 문의가 없습니다.</p>
+  </section>
+  <section class="panel shortcuts">
+    <div class="panel-head"><h2>업무 바로가기</h2></div>
+    <ul>
+      <li data-edit><a class="blue" href="./notice-write.html"><i data-lucide="megaphone"></i>공지 등록</a></li>
+      <li data-edit><a class="teal" href="./member-write.html"><i data-lucide="user-round-check"></i>회원 등록</a></li>
+      <li data-view-only hidden><a class="blue" href="./notices.html?status=중요"><i data-lucide="megaphone"></i>중요 공지</a></li>
+      <li data-view-only hidden><a class="teal" href="./members.html?status=휴면"><i data-lucide="users"></i>휴면 회원</a></li>
+      <li><a class="violet" href="./statistics.html?period=30#table"><i data-lucide="chart-no-axes-combined"></i>30일 통계</a></li>
+      <li><a class="orange" href="./profile.html"><i data-lucide="user-round"></i>내 정보 수정</a></li>
+    </ul>
+  </section>
+</div>
+<section class="panel work-log">
+  <div class="panel-head">
+    <h2>최근 활동</h2>
+    <a class="more" href="./logs.html">활동 이력 전체보기<i data-lucide="chevron-right"></i></a>
+  </div>
+  <ol id="recent-work"></ol>
+  <p id="no-work" hidden>기록된 활동이 없습니다.</p>
+</section>

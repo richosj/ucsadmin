@@ -1,6 +1,9 @@
 import {
   createIcons,
   Menu,
+  PanelLeft,
+  PanelTop,
+  FolderOpen,
   House,
   ChevronRight,
   ChevronDown,
@@ -51,6 +54,7 @@ import {
   ArrowUpRight,
   RotateCcw,
 } from 'lucide'
+import { setupNavigation } from './navigation.js'
 import { $, $$, escape, toast, confirmAction } from './ui.js'
 import {
   begin,
@@ -70,6 +74,9 @@ const page = document.body.dataset.page
 createIcons({
   icons: {
     Menu,
+    PanelLeft,
+    PanelTop,
+    FolderOpen,
     House,
     ChevronRight,
     ChevronDown,
@@ -145,33 +152,7 @@ function setup() {
   $('[data-username]').textContent = me.name
   $('.profile').setAttribute('aria-label', me.name + ' 님 내 계정 메뉴')
   $('[data-role]').textContent = me.role
-  const small = matchMedia('(max-width: 900px)')
-  const menuButton = $('#menu-btn')
-  const drawer = $('#sidebar')
-  const toggleMenu = (open) => {
-    const drawerOpen = open && small.matches
-    const restore = drawer.contains(document.activeElement) && !open
-    for (const el of $$('.utilities, .mast, .skip')) el.inert = drawerOpen
-    document.body.classList.toggle('collapsed', !open)
-    $('.scrim').hidden = !small.matches || !open
-    $('#menu-btn').setAttribute('aria-expanded', String(open))
-    $('#menu-btn').setAttribute('aria-label', open ? '메뉴 접기' : '메뉴 열기')
-    $('#sidebar').inert = !open
-    $('main').inert = drawerOpen
-    if (drawerOpen) {
-      closePopups()
-      const activeLink = $('a[aria-current]', drawer) || $('a', drawer)
-      activeLink.focus()
-    } else if (restore) menuButton.focus()
-  }
-  toggleMenu(!small.matches && sessionStorage.getItem('ucs.collapsed') !== 'true')
-  small.onchange = () => toggleMenu(!small.matches)
-  $('#menu-btn').onclick = () => {
-    const open = document.body.classList.contains('collapsed')
-    toggleMenu(open)
-    if (!small.matches) sessionStorage.setItem('ucs.collapsed', !open)
-  }
-  $('.scrim').onclick = () => toggleMenu(false)
+  setupNavigation(page, closePopups)
   function closePopups() {
     $$('.popup').forEach((el) => (el.hidden = true))
     $$('[data-popup]').forEach((el) => el.setAttribute('aria-expanded', 'false'))
@@ -193,24 +174,8 @@ function setup() {
   })
   document.addEventListener('keydown', (e) => {
     if ($('dialog[open]')) return
-    const mobileOpen = small.matches && !drawer.inert
-    if (mobileOpen && e.key === 'Tab') {
-      const last = $('.logout')
-      if (e.shiftKey && document.activeElement === menuButton) {
-        e.preventDefault()
-        last.focus()
-      }
-      if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault()
-        menuButton.focus()
-      }
-    }
     if (e.key !== 'Escape') return
     const trigger = $('[data-popup][aria-expanded=true]')
-    if (mobileOpen) {
-      toggleMenu(false)
-      menuButton.focus()
-    }
     closePopups()
     trigger?.focus()
   })

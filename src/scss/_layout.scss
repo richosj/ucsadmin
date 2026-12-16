@@ -5,7 +5,6 @@
 .crumbs,
 .profile,
 .timer,
-.sidebar nav > a,
 .logout,
 .popup a,
 .popup button {
@@ -40,7 +39,7 @@
   gap: 8px;
   white-space: nowrap;
   span {
-    max-width: 156px;
+    max-width: 120px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -178,15 +177,15 @@
   overflow-y: auto;
   background: white;
   border-right: 1px solid var(--rule);
-  padding: 26px 16px 18px;
+  padding: 18px 14px;
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 18px;
   nav {
     flex: 1;
   }
-  nav > a,
   .logout {
+    flex-shrink: 0;
     width: 100%;
     gap: 13px;
     padding: 0 16px;
@@ -203,27 +202,6 @@
       width: 21px;
       height: 21px;
     }
-  }
-  nav > a[aria-current] {
-    background: #eaf2ff;
-    color: var(--primary);
-    font-weight: 700;
-    svg {
-      color: inherit;
-      stroke-width: 2.1;
-    }
-  }
-  h2 {
-    font-size: 1.35rem;
-    color: var(--muted);
-    letter-spacing: -0.02em;
-    font-weight: 500;
-    margin: 28px 16px 8px;
-  }
-  .nav-divider {
-    height: 1px;
-    background: var(--rule);
-    margin: 20px 10px;
   }
   .logout {
     color: var(--sub);
@@ -273,7 +251,6 @@ main#content {
   .sidebar {
     padding-inline: 12px;
   }
-  .sidebar nav > a,
   .sidebar .logout {
     padding-inline: 12px;
   }

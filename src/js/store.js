@@ -46,7 +46,7 @@ export async function digest(value) {
   return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('')
 }
 if (document.body.dataset.page === 'login') localStorage.setItem(key('visited'), 'true')
-if (document.body.dataset.page === 'index' && !localStorage.getItem(key('visited'))) {
+if (['index', 'top'].includes(document.body.dataset.page) && !localStorage.getItem(key('visited'))) {
   begin(1)
   log('로그인', '관리자 체험')
 }

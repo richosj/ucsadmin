@@ -27,7 +27,9 @@ function init() {
   if (type === 'notices') search.elements.query.placeholder = '제목, 내용 또는 작성자를 입력하세요'
   search.elements.query.value = params.get('q') || ''
   if (['10', '20', '50'].includes(params.get('size'))) $('#size').value = params.get('size')
-  const options = filters[type] || [...new Set(read(type).map((row) => row.action))]
+  const options = filters[type] || [
+    ...new Set(['로그인', '로그아웃', ...read(type).map((row) => row.action)]),
+  ]
   options.forEach((value) => selector.add(new Option(value, value)))
   if (options.includes(params.get('status'))) selector.value = params.get('status')
   search.onsubmit = (e) => {
@@ -107,6 +109,7 @@ function render() {
   if (size !== 10) state.set('size', size)
   const suffix = state.size ? '?' + state : ''
   history.replaceState(null, '', location.pathname + suffix)
+  document.dispatchEvent(new Event('ucs:filter'))
   if ($('#new')) $('#new').href = './' + route + '-write.html' + suffix
   $('#records').innerHTML =
     results
