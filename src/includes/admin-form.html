@@ -5,7 +5,7 @@
     <label>상태<select name="status" class="krds-form-select medium">
       <option>정상</option><option>이용정지</option>
     </select></label>
-    <label>비밀번호<input type="password" name="password" class="krds-input medium" autocomplete="new-password" placeholder="8자 이상" minlength="8" maxlength="64" required></label>
+    <label><span id="password-title">비밀번호 (필수)</span><input aria-labelledby="password-title" aria-describedby="password-hint" type="password" name="password" class="krds-input medium" autocomplete="new-password" placeholder="8자 이상" minlength="8" maxlength="64" required><span id="password-hint" class="field-hint">8~64자로 입력하세요.</span></label>
     <label>권한<select name="role" class="krds-form-select medium">
       <option>운영관리자</option><option>조회 전용</option><option>최고관리자</option>
     </select></label>

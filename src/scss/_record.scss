@@ -91,3 +91,14 @@
     gap: 8px 16px;
   }
 }
+.field-hint {
+  font-weight: 400;
+  font-size: 1.4rem;
+  color: var(--sub);
+}
+.person-fields label {
+  align-self: start;
+}
+.person-fields input[aria-invalid='true'] {
+  border: 2px solid var(--krds-light-color-text-danger);
+}

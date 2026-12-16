@@ -143,15 +143,26 @@ function setup() {
   if (!isSuper) $$('[data-super]').forEach((el) => (el.hidden = true))
   if (!canEdit) $$('[data-edit]').forEach((el) => (el.hidden = true))
   $('[data-username]').textContent = me.name
+  $('.profile').setAttribute('aria-label', me.name + ' 님 내 계정 메뉴')
   $('[data-role]').textContent = me.role
   const small = matchMedia('(max-width: 900px)')
+  const menuButton = $('#menu-btn')
+  const drawer = $('#sidebar')
   const toggleMenu = (open) => {
+    const drawerOpen = open && small.matches
+    const restore = drawer.contains(document.activeElement) && !open
+    for (const el of $$('.utilities, .mast, .skip')) el.inert = drawerOpen
     document.body.classList.toggle('collapsed', !open)
     $('.scrim').hidden = !small.matches || !open
     $('#menu-btn').setAttribute('aria-expanded', String(open))
     $('#menu-btn').setAttribute('aria-label', open ? '메뉴 접기' : '메뉴 열기')
     $('#sidebar').inert = !open
-    $('main').inert = small.matches && open
+    $('main').inert = drawerOpen
+    if (drawerOpen) {
+      closePopups()
+      const activeLink = $('a[aria-current]', drawer) || $('a', drawer)
+      activeLink.focus()
+    } else if (restore) menuButton.focus()
   }
   toggleMenu(!small.matches && sessionStorage.getItem('ucs.collapsed') !== 'true')
   small.onchange = () => toggleMenu(!small.matches)
@@ -161,7 +172,7 @@ function setup() {
     if (!small.matches) sessionStorage.setItem('ucs.collapsed', !open)
   }
   $('.scrim').onclick = () => toggleMenu(false)
-  const closePopups = () => {
+  function closePopups() {
     $$('.popup').forEach((el) => (el.hidden = true))
     $$('[data-popup]').forEach((el) => el.setAttribute('aria-expanded', 'false'))
   }
@@ -175,14 +186,41 @@ function setup() {
       button.setAttribute('aria-expanded', 'true')
     }
   })
+  document.addEventListener('focusin', (e) => {
+    const trigger = $('[data-popup][aria-expanded=true]')
+    if (trigger && !trigger.closest('.popup-wrap').contains(e.target) && !e.target.closest('dialog'))
+      closePopups()
+  })
   document.addEventListener('keydown', (e) => {
+    if ($('dialog[open]')) return
+    const mobileOpen = small.matches && !drawer.inert
+    if (mobileOpen && e.key === 'Tab') {
+      const last = $('.logout')
+      if (e.shiftKey && document.activeElement === menuButton) {
+        e.preventDefault()
+        last.focus()
+      }
+      if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        menuButton.focus()
+      }
+    }
     if (e.key !== 'Escape') return
-    if (small.matches) toggleMenu(false)
+    const trigger = $('[data-popup][aria-expanded=true]')
+    if (mobileOpen) {
+      toggleMenu(false)
+      menuButton.focus()
+    }
     closePopups()
+    trigger?.focus()
   })
   function notifications() {
     const count = waiting()
     $$('[data-waiting]').forEach((el) => (el.textContent = count))
+    $('#alarm').setAttribute(
+      'aria-label',
+      settings.notification ? '알림, 미답변 문의 ' + count + '건' : '알림 꺼짐',
+    )
     $('#alarm').classList.toggle('unread', !!count && settings.notification)
     $('#alert-list').innerHTML = !settings.notification
       ? '<p>알림이 꺼져 있습니다.</p>'
@@ -208,21 +246,32 @@ function setup() {
         }
       }),
   )
+  const warning = $('#session-warning')
+  let warned = false
   const tick = () => {
     const left = Math.ceil(((session()?.end || 0) - Date.now()) / 1000)
     if (left <= 0) return loginPage()
     $('#remaining').textContent = [Math.floor(left / 60), left % 60]
       .map((n) => String(n).padStart(2, '0'))
       .join(':')
+    $('#compact-time').textContent = $('#remaining').textContent
+    if (left <= 120 && !warned && !$('dialog[open]')) {
+      warned = true
+      warning.showModal()
+    }
+    $('#warning-time').textContent = $('#remaining').textContent
   }
   tick()
   setInterval(tick, 1000)
-  $('#extend').onclick = () => {
+  function extend() {
     if (!current()) return loginPage()
+    if (warning.open) warning.close()
+    warned = false
     begin(me.id)
     tick()
     toast('로그인 시간이 연장되었습니다.')
   }
+  for (const btn of $$('#extend,#compact-extend,#warning-extend')) btn.onclick = extend
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) location.reload()
   })

@@ -114,6 +114,8 @@ function writeForm() {
     form.hidden = true
     $('#preview-area').hidden = false
     $('h1').textContent = '공지사항 미리보기'
+    $('h1').tabIndex = -1
+    $('h1').focus()
     window.scrollTo(0, 0)
   }
   $('#return-edit').onclick = () => {
@@ -134,6 +136,7 @@ function writeForm() {
       const error = $('#input-error')
       error.textContent = !item.body ? '내용을 입력하세요.' : '본문은 10,000자까지 입력할 수 있습니다.'
       error.hidden = false
+      editor.root.setAttribute('aria-invalid', 'true')
       return editor.focus()
     }
     const button = $('#save-notice')

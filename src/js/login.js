@@ -12,16 +12,25 @@ $('#show-password').onclick = (e) => {
   e.currentTarget.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 표시')
   password.focus()
 }
+const error = $('#login-error')
+function clearError() {
+  error.hidden = true
+  error.textContent = ''
+  for (const field of [login, password]) {
+    field.removeAttribute('aria-invalid')
+    field.removeAttribute('aria-describedby')
+  }
+}
+form.addEventListener('input', clearError)
 $('#fill').onclick = () => {
   login.value = 'admin'
   password.value = 'admin1234'
-  $('#login-error').hidden = true
+  clearError()
   $('button[type=submit]').focus()
 }
 form.onsubmit = async (e) => {
   e.preventDefault()
   const user = read('admins').find((a) => a.login === login.value.trim() && a.status === '정상')
-  const error = $('#login-error')
   if (!crypto.subtle) {
     error.hidden = false
     error.textContent = '로그인 시연은 localhost 또는 HTTPS 환경에서 실행해 주세요.'
@@ -30,6 +39,10 @@ form.onsubmit = async (e) => {
   if (!user || user.passwordHash !== (await digest(password.value))) {
     error.hidden = false
     error.textContent = '아이디와 비밀번호 또는 계정 상태를 확인해 주세요.'
+    for (const field of [login, password]) {
+      field.setAttribute('aria-invalid', 'true')
+      field.setAttribute('aria-describedby', 'login-error')
+    }
     password.focus()
     return
   }

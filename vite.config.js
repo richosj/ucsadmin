@@ -32,6 +32,7 @@ export default defineConfig({
             ] || page
           const title = html.match(/<title>(.*?)<\/title>/)?.[1] ?? ''
           return includeHtml(html)
+            .replace('<main id="content">', '<main id="content" tabindex="-1">')
             .replaceAll('{{page}}', page)
             .replaceAll('{{title}}', title)
             .replace(

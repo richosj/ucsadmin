@@ -9,7 +9,7 @@
   <main id="content">
     <div class="page-head">
       <h1>{{title}}</h1>
-      <a href="https://www.krds.go.kr/" class="krds-btn tertiary small" target="_blank" rel="noopener">KRDS 공식 문서<i data-lucide="arrow-up-right"></i></a>
+      <a href="https://www.krds.go.kr/" class="krds-btn tertiary small" target="_blank" rel="noopener">KRDS 공식 문서<span class="sr-only">새 창 열림</span><i data-lucide="arrow-up-right"></i></a>
     </div>
     <section class="panel guide-tools" aria-label="컴포넌트 찾기">
       <div class="filters">
@@ -211,10 +211,10 @@
         <div class="preview">
           <div class="krds-accordion">
             <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button type="button" class="btn-accordion" aria-expanded="false" aria-controls="sample-panel">계정 정보를 변경하려면 어떻게 하나요?</button>
+              <h3 class="accordion-header" aria-labelledby="sample-accordion-trigger">
+                <button type="button" class="btn-accordion" id="sample-accordion-trigger" aria-expanded="false" aria-controls="sample-panel">계정 정보를 변경하려면 어떻게 하나요?</button>
               </h3>
-              <div id="sample-panel" class="accordion-collapse collapse" hidden>
+              <div id="sample-panel" aria-labelledby="sample-accordion-trigger" role="region" class="accordion-collapse collapse" hidden>
                 <div class="accordion-body">오른쪽 상단 계정 메뉴에서 내 정보 수정을 선택하세요.</div>
               </div>
             </div>

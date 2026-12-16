@@ -55,6 +55,7 @@ function init() {
       ? Number(button.dataset.page)
       : currentPage + Number(button.dataset.step)
     render()
+    $('.list-head h2').focus({ preventScroll: true })
     $('.list-panel').scrollIntoView({ block: 'start' })
   }
   query()
@@ -89,6 +90,15 @@ function render() {
   const count = Math.ceil(results.length / size)
   const offset = (currentPage - 1) * size
   $('#total').textContent = number(results.length)
+  $('#page-summary').textContent = count
+    ? ' 중 ' +
+      (offset + 1) +
+      '~' +
+      Math.min(results.length, offset + size) +
+      '번째, ' +
+      currentPage +
+      '페이지'
+    : ' 검색 결과가 없습니다.'
   $('#export').disabled = $('#excel').disabled = !results.length
   const state = new URLSearchParams()
   if (search.elements.status.value) state.set('status', search.elements.status.value)
@@ -109,11 +119,7 @@ function render() {
               let content = escape(row[key])
               if (key === 'files')
                 content = row.files?.length
-                  ? '<span class="file-count" aria-label="첨부파일 ' +
-                    row.files.length +
-                    '개">' +
-                    row.files.length +
-                    '개</span>'
+                  ? '<span class="file-count">' + row.files.length + '개</span>'
                   : '–'
               if (key === 'name' || key === 'title') {
                 const to = new URLSearchParams(state)
@@ -153,17 +159,23 @@ function render() {
   let prev = 0
   $('#pages').innerHTML = [...pages]
     .map((i) => {
-      const gap = i - prev > 1 ? '<span>…</span>' : ''
+      const gap = i - prev > 1 ? '<span aria-hidden="true">…</span>' : ''
       prev = i
+      const edge = i === 1 || i === count
+      const kind =
+        i === currentPage ? 'current' : edge ? 'edge' : Math.abs(i - currentPage) === 1 ? 'near' : 'far'
+      const active = i === currentPage ? 'aria-current="page"' : ''
       return (
         gap +
-        '<button data-page="' +
+        '<button type="button" class="' +
+        kind +
+        '" data-page="' +
         i +
         '" ' +
-        (i === currentPage ? 'aria-current="page"' : '') +
+        active +
         '>' +
         i +
-        '</button>'
+        '<span class="sr-only"> 페이지</span></button>'
       )
     })
     .join('')

@@ -25,6 +25,8 @@ npm run dev
 
 ## 빌드와 검증
 
+[KRDS 적용 범위와 웹 접근성 점검 기록](ACCESSIBILITY.md)에서 화면별 개선 사항, 자동 검사 방법, 실제 서비스 적용 시 추가로 확인할 항목을 볼 수 있습니다.
+
 ```sh
 npm run build
 npm run preview

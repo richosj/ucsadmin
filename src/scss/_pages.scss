@@ -420,11 +420,11 @@ main#content > .dialog {
       font-size: 1.35rem;
     }
   }
-  #pages button:not([aria-current]):nth-child(n + 6) {
+  #pages .far {
     display: none;
   }
   #pages span {
-    display: none;
+    font-size: 1.2rem;
   }
   .filters button {
     font-size: 1.4rem;
@@ -465,4 +465,20 @@ main#content > .dialog {
 #sample-editor .ql-editor p {
   min-height: 0;
   margin: 0;
+}
+@media (max-width: 400px) {
+  #pages .near {
+    display: none;
+  }
+  .list-panel .paging {
+    gap: 0;
+  }
+}
+#pages .current {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 700;
+}
+#session-details {
+  margin-block: 16px;
 }

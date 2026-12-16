@@ -59,7 +59,7 @@ test('모든 화면과 모바일 폭 확인', async ({ page }) => {
     await expect(page.locator('h1')).toBeVisible()
     await expect(page.locator('body')).toHaveAttribute('data-page', path)
     await expect(page.locator('include')).toHaveCount(0)
-    for (const width of [1280, 390, 360]) {
+    for (const width of [1280, 390, 360, 320]) {
       await page.setViewportSize({ width, height: 844 })
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
       expect.soft(overflow, path + ' ' + width).toBeLessThanOrEqual(1)

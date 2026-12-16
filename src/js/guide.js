@@ -18,12 +18,19 @@ for (const sample of samples) {
   const pre = $('pre', sample)
   $('code', pre).textContent = source
   const show = $('.show-code', sample)
+  const title = $('h2', sample).textContent.trim()
+  const copy = $('.copy-code', sample)
+  pre.id = 'code-' + samples.indexOf(sample)
+  show.setAttribute('aria-controls', pre.id)
+  show.setAttribute('aria-label', show.textContent + ' · ' + title)
+  copy.setAttribute('aria-label', copy.textContent.trim() + ' · ' + title)
   show.onclick = () => {
     pre.hidden = !pre.hidden
     show.setAttribute('aria-expanded', String(!pre.hidden))
     show.textContent = pre.hidden ? 'HTML 보기' : 'HTML 닫기'
+    show.setAttribute('aria-label', show.textContent + ' · ' + title)
   }
-  $('.copy-code', sample).onclick = async () => {
+  copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(source)
       toast('HTML을 복사했습니다.')

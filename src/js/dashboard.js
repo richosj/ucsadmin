@@ -44,6 +44,10 @@ function dashboard() {
   const diff = (selector, n, previous) => {
     const el = $(selector)
     el.textContent = Math.abs((100 * (n - previous)) / previous).toFixed(1) + '%'
+    const direction = document.createElement('span')
+    direction.className = 'sr-only'
+    direction.textContent = n < previous ? ' 감소' : n > previous ? ' 증가' : ' 변동 없음'
+    el.append(direction)
     el.className = n < previous ? 'down' : n > previous ? 'up' : ''
   }
   const members = read('members').length
@@ -164,22 +168,36 @@ function draw() {
       line +
       '" fill="none" stroke="' +
       color +
-      '" stroke-width="2.7"/>'
+      '" stroke-width="2.7" ' +
+      (key === 2 ? 'stroke-dasharray="8 4"' : '') +
+      ' />'
     if (data.length < 20)
       markup += points
-        .map(
-          ([cx, cy]) =>
-            '<circle cx="' +
-            cx +
-            '" cy="' +
-            cy +
-            '" r="4" stroke="' +
-            color +
-            '" stroke-width="2.4" fill="white"/>',
-        )
+        .map(([cx, cy]) => {
+          const shape =
+            key === 1
+              ? '<circle cx="' + cx + '" cy="' + cy + '" r="4"'
+              : '<rect x="' + (cx - 4) + '" y="' + (cy - 4) + '" width="8" height="8"'
+          return shape + ' stroke="' + color + '" stroke-width="2.4" fill="white"/>'
+        })
         .join('')
   }
   chart.innerHTML = markup
+  const [today, users, views] = data.at(-1)
+  chart.setAttribute(
+    'aria-label',
+    data[0][0] +
+      '부터 ' +
+      today +
+      '까지 방문자 수는 실선, 페이지뷰는 점선입니다. 마지막 날 방문자 ' +
+      number(users) +
+      '명, 페이지뷰 ' +
+      number(views) +
+      '회. 일별 수치는 표로 보기에서 확인할 수 있습니다.',
+  )
+  $('#chart-table').href = $('#stat-rows')
+    ? '#table'
+    : './statistics.html?period=' + data.length + '#table'
   tip.hidden = true
   chart.onpointermove = (e) => {
     const i = Math.max(
@@ -203,7 +221,13 @@ function draw() {
       .map((row) => '<tr>' + row.map((v) => '<td>' + number(v) + '</td>').join('') + '</tr>')
       .join('')
 }
+const period = new URLSearchParams(location.search).get('period')
+if (['7', '14', '30'].includes(period)) $('#period').value = period
 $('#period').onchange = draw
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') tip.hidden = true
+})
+if ($('#stat-rows') && location.hash === '#table') $('#table').focus()
 new ResizeObserver(draw).observe(chart)
 if ($('#export'))
   bindDownloads('일별 통계', () => [['날짜', '방문자 수', '페이지뷰', '방문자당 조회수'], ...rows()])

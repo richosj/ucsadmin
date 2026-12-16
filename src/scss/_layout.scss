@@ -82,7 +82,7 @@
     color: #225fcd;
     padding: 3px 10px;
     background: #fff;
-    border: 1px solid #aac7f9;
+    border: 1px solid var(--krds-light-color-border-gray-dark);
     border-radius: 6px;
     margin-left: 3px;
   }
@@ -206,7 +206,7 @@
   }
   nav > a[aria-current] {
     background: #eaf2ff;
-    color: #155ed9;
+    color: var(--primary);
     font-weight: 700;
     svg {
       color: inherit;
@@ -215,7 +215,7 @@
   }
   h2 {
     font-size: 1.35rem;
-    color: #7b879a;
+    color: var(--muted);
     letter-spacing: -0.02em;
     font-weight: 500;
     margin: 28px 16px 8px;
@@ -233,7 +233,7 @@
   margin-left: auto;
   border-radius: 7px;
   background: #edf3ff;
-  color: #1c61db;
+  color: var(--primary);
   padding: 1px 8px;
   font-size: 1.3rem;
   font-weight: 700;
@@ -314,7 +314,7 @@ main#content {
   .utilities {
     gap: 10px;
   }
-  .timer,
+  .utilities > .timer,
   .profile > span:nth-child(2),
   .profile > svg,
   .popup-wrap + .popup-wrap:before {
@@ -334,5 +334,31 @@ main#content {
   }
   .brand span {
     max-width: 130px;
+  }
+}
+.compact-session {
+  display: none;
+}
+@media (max-width: 650px) {
+  .compact-session {
+    display: block;
+    padding: 10px 12px;
+    color: var(--sub);
+  }
+  .compact-session button {
+    color: var(--primary);
+    padding: 5px 0;
+  }
+}
+@media (max-width: 380px) {
+  .topbar .brand span {
+    max-width: 105px;
+  }
+  .topbar .brand {
+    font-size: 1.85rem;
+    gap: 4px;
+  }
+  .utilities {
+    gap: 3px;
   }
 }

@@ -113,7 +113,8 @@ async function initialize() {
       const key = input.name
       if (key === 'password') {
         input.required = false
-        input.placeholder = '변경할 때만 입력 (8자 이상)'
+        $('#password-title').textContent = '비밀번호 (선택)'
+        $('#password-hint').textContent = '변경할 때만 8~64자로 입력하세요.'
         input.closest('label').hidden = fixed
         input.disabled = fixed
       } else {
@@ -140,6 +141,7 @@ async function initialize() {
       if (!reply || editor.getLength() > 10001) {
         $('#input-error').textContent = '답변을 1자 이상 10,000자 이하로 입력하세요.'
         $('#input-error').hidden = false
+        editor.root.setAttribute('aria-invalid', 'true')
         return editor.focus()
       }
       Object.assign(changes, {

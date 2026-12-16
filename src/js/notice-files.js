@@ -66,8 +66,11 @@ export function uploadField(files) {
   $('#attach').onclick = () => input.click()
   const render = () =>
     fileList($('#uploads'), files, (file) => {
-      files.splice(files.indexOf(file), 1)
+      const index = files.indexOf(file)
+      files.splice(index, 1)
       render()
+      const buttons = $('#uploads').querySelectorAll('button')
+      ;(buttons[index] || buttons[index - 1] || $('#attach')).focus()
     })
   input.onchange = () => {
     for (const file of input.files) {

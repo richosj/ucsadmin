@@ -23,6 +23,7 @@ function load(editor, row) {
 export function renderArticle(row, element = $('#notice-body')) {
   const view = Quill.find(element) || new Quill(element, { readOnly: true, formats })
   load(view, row)
+  view.root.setAttribute('role', 'group')
   view.root.setAttribute('aria-label', '본문')
 }
 
@@ -35,7 +36,16 @@ export function createEditor(row, placeholder = '공지 내용을 입력하세�
   const root = editor.root
   root.setAttribute('role', 'textbox')
   root.setAttribute('aria-labelledby', 'body-label')
-  root.setAttribute('aria-required', 'true')
+  root.setAttribute('aria-required', String(document.body.dataset.page !== 'guide'))
+  root.setAttribute('aria-describedby', 'length input-error')
+  // 본문에서도 Tab과 Shift+Tab은 다음/이전 컨트롤로 이동한다.
+  root.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Tab') e.stopImmediatePropagation()
+    },
+    true,
+  )
   root.setAttribute('aria-multiline', 'true')
   load(editor, row)
 
@@ -52,7 +62,10 @@ export function createEditor(row, placeholder = '공지 내용을 입력하세�
     $('#length').classList.toggle('required', editor.getLength() > 10001)
   }
   editor.on('editor-change', update)
-  editor.on('text-change', () => ($('#input-error').hidden = true))
+  editor.on('text-change', () => {
+    $('#input-error').hidden = true
+    root.removeAttribute('aria-invalid')
+  })
   update()
 
   // 도구 모음에서 본문으로 돌아갈 때 선택 영역을 유지한다.
@@ -65,8 +78,15 @@ export function createEditor(row, placeholder = '공지 내용을 입력하세�
   let range
   const fields = $('#link-fields')
   const url = $('#url')
+  const linkToggle = $('[data-cmd="link"]')
+  linkToggle.setAttribute('aria-controls', 'link-fields')
+  linkToggle.setAttribute('aria-expanded', 'false')
+  fields.onkeydown = (e) => {
+    if (e.key === 'Escape') closeLink()
+  }
   const closeLink = () => {
     fields.hidden = true
+    linkToggle.setAttribute('aria-expanded', 'false')
     if (range) editor.setSelection(range)
   }
   $('#close-link').onclick = closeLink
@@ -95,7 +115,6 @@ export function createEditor(row, placeholder = '공지 내용을 입력하세�
       e.preventDefault()
       $('#set-link').click()
     }
-    if (e.key === 'Escape') closeLink()
   }
   for (const button of $$('[data-cmd]')) {
     button.onmousedown = (e) => e.preventDefault()
@@ -104,12 +123,14 @@ export function createEditor(row, placeholder = '공지 내용을 입력하세�
       const sel = editor.getSelection(true)
       const fmt = editor.getFormat(sel)
       fields.hidden = true
+      linkToggle.setAttribute('aria-expanded', 'false')
       if (cmd === 'undo' || cmd === 'redo') editor.history[cmd]()
       else if (cmd === 'clean') editor.removeFormat(sel.index, sel.length, 'user')
       else if (cmd === 'link') {
         range = sel
         url.value = fmt.link || ''
         fields.hidden = false
+        linkToggle.setAttribute('aria-expanded', 'true')
         url.focus()
       } else if (['left', 'center', 'right'].includes(cmd))
         editor.format('align', cmd === 'left' ? false : cmd, 'user')

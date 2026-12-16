@@ -21,9 +21,8 @@ export function toast(message) {
   const parent = dialog || document.body
   if (box.parentElement !== parent) parent.append(box)
   box.textContent = message
-  box.hidden = false
   clearTimeout(toastTimer)
-  toastTimer = setTimeout(() => (box.hidden = true), 2600)
+  toastTimer = setTimeout(() => (box.textContent = ''), 4000)
 }
 export function confirmAction(message, button = '확인') {
   const dialog = $('#confirm')
