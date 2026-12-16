@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <link rel="stylesheet" href="./scss/menus.scss">
+  <title>포털 메뉴 관리</title>
+</head>
+<body data-page="{{page}}">
+  <include src="header.html"></include>
+  <main id="content">
+    <div class="page-head menu-page-head">
+      <h1>{{title}}</h1>
+      <button type="button" class="krds-btn tertiary small" id="undo-menu" disabled><i data-lucide="undo-2"></i>되돌리기</button>
+    </div>
+    <div class="menu-workspace">
+      <section class="panel structure" aria-labelledby="structure-heading">
+        <div class="panel-head">
+          <h2 id="structure-heading">메뉴 구조 <span id="menu-count"></span></h2>
+          <button type="button" id="add-root" class="krds-btn primary small"><i data-lucide="plus"></i>최상위 추가</button>
+        </div>
+
+        <div class="structure-tools">
+          <button type="button" id="expand-all">모두 펼치기</button>
+          <button type="button" id="collapse-all">모두 접기</button>
+          <span>최대 4단계</span>
+        </div>
+        <div id="menu-tree" role="region" aria-label="포털 메뉴 목록" aria-describedby="tree-help" tabindex="0"></div>
+        <div class="tree-moves" role="group" aria-label="선택 메뉴 이동">
+          <button type="button" data-move="up"><i data-symbol="arrow-up"></i>위로</button>
+          <button type="button" data-move="down"><i data-symbol="arrow-down"></i>아래로</button>
+          <button type="button" data-move="outdent"><i data-symbol="indent-decrease"></i>내어쓰기</button>
+          <button type="button" data-move="indent"><i data-symbol="indent-increase"></i>들여쓰기</button>
+        </div>
+        <p class="menu-hint" id="tree-help">왼쪽 손잡이를 끌어 순서를 바꾸거나 메뉴 가운데에 놓아 하위로 옮기세요. 이동은 즉시 저장됩니다.</p>
+      </section>
+      <section class="panel menu-detail" aria-labelledby="menu-heading" id="menu-detail">
+        <div class="panel-head">
+          <h2 id="menu-heading" tabindex="-1">메뉴 설정</h2>
+          <button type="button" class="krds-btn tertiary small" id="add-child"><i data-lucide="plus"></i>하위 추가</button>
+        </div>
+        <div id="menu-empty" hidden><p>포털에 표시할 첫 메뉴를 추가하세요.</p><button type="button" class="krds-btn primary medium" id="first-menu">최상위 추가</button></div>
+        <form id="menu-form">
+          <div class="menu-fields">
+            <div class="menu-name-field">
+              <label for="menu-name">메뉴명 (필수)</label>
+              <input id="menu-name" class="krds-input medium" name="menuName" maxlength="40" required placeholder="메뉴 이름을 입력하세요">
+            </div>
+            <div class="krds-form-toggle-switch">
+              <input type="checkbox" id="menu-enabled">
+              <label for="menu-enabled"><span class="switch-toggle"><i></i></span><span id="enabled-text">사용</span></label>
+            </div>
+            <div>
+              <label for="menu-parent">상위 메뉴</label>
+              <select id="menu-parent" class="krds-form-select medium"></select>
+            </div>
+            <div>
+              <label for="menu-type">메뉴 유형</label>
+              <select id="menu-type" class="krds-form-select medium">
+                <option value="group">메뉴 그룹</option>
+                <option value="page">내부 페이지</option>
+                <option value="link">외부 링크</option>
+              </select>
+            </div>
+            <div class="field-wide" id="url-field" hidden>
+              <label for="menu-url">연결 주소 (필수)</label>
+              <input id="menu-url" class="krds-input medium" maxlength="1024" placeholder="https:// 또는 사이트 내부 경로" aria-describedby="url-hint">
+              <p class="menu-hint" id="url-hint">http, https 또는 상대 경로를 사용하세요.</p>
+              <div class="krds-form-check"><input type="checkbox" id="menu-tab"><label for="menu-tab">새 창에서 열기</label></div>
+            </div>
+          </div>
+          <div class="menu-policy">
+            <div class="policy-head"><h3>권한별 설정</h3><span id="menu-level"></span></div>
+            <p class="menu-hint">조회 권한을 해제하면 같은 회원 유형의 나머지 권한도 해제됩니다.</p>
+            <table class="policy-table">
+              <caption>포털 회원 유형별 메뉴 노출 및 이용 권한</caption>
+              <thead id="policy-heading"></thead>
+              <tbody id="role-rows"></tbody>
+            </table>
+            <p class="menu-hint" id="policy-hint" role="status"></p>
+            <div class="krds-form-check" id="cascade-field"><input id="cascade" type="checkbox"><label for="cascade">하위 메뉴에도 같은 권한 적용</label></div>
+          </div>
+          <p id="menu-error" role="alert" hidden></p>
+          <div class="menu-actions">
+            <button class="krds-btn tertiary medium" id="delete-menu" type="button"><i data-lucide="trash-2"></i>삭제</button>
+            <button class="krds-btn tertiary medium" id="cancel-menu" type="button">취소</button>
+            <button class="krds-btn primary medium" id="save-menu" type="submit">저장</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <p id="menu-conflict" role="alert" hidden>다른 탭에서 메뉴가 변경되었습니다. <button class="krds-btn tertiary small" type="button" id="reload-menus">최신 메뉴 불러오기</button></p>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/menus.js"></script>
+</body>
+</html>
