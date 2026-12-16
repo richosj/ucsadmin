@@ -2,7 +2,11 @@ import { test, expect } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await page.goto('/menus.html')
+  await page.click('[aria-controls=nav-system]')
+  const link = page.locator('#nav-system [href="./menus.html"]')
+  await link.click()
+  await expect(link).toHaveAttribute('aria-current', 'page')
+  await expect(link).toBeVisible()
   await expect(page.locator('#menu-count')).toHaveText('23')
 })
 

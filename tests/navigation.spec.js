@@ -22,6 +22,12 @@ test('좌측 트리 펼침 상태, 3단계 필터 연동과 4단계 경로', asy
   await expect(page.locator('#records [data-field=action]')).toHaveCount(5)
   await expect(page.locator('#records [data-field=action]').first()).toHaveText('로그아웃')
   await expect(current).toBeInViewport()
+  await page.click('[data-layout-choice=top]')
+  await page.click('[aria-controls=nav-system]')
+  await page.getByRole('link', { name: '포털 메뉴 관리' }).click()
+  await expect(page.locator('body')).toHaveClass(/top-nav/)
+  await expect(page.locator('h1')).toHaveText('포털 메뉴 관리')
+  await expect(current).toHaveAttribute('href', './menus.html')
 })
 
 test('상단 드롭다운 단일 표시, 계정 메뉴와 외부 클릭, 작성 중 전환', async ({ page }) => {

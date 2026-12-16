@@ -295,10 +295,10 @@ body.drawer-open {
   }
 }
 @media (min-width: 901px) {
-  .top-nav #nav-system > ul {
-    grid-template-rows: 46px auto;
+  .top-nav #nav-system > ul:has(#nav-history:not([hidden])) {
+    grid-template-rows: 46px 46px auto;
     > li:has(#nav-history) {
-      grid-row: span 2;
+      grid-row: span 3;
     }
   }
 }
