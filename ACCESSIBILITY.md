@@ -10,6 +10,7 @@ UCS Admin은 내부 운영자가 쓰는 관리자 UI 템플릿입니다. 행정�
 
 | 화면 | 구현한 내용 | 확인 방법 |
 | --- | --- | --- |
+| 공통 마스트헤드 | 로그인 포함 모든 화면에서 확인방법 버튼과 안내 목록을 연결하고 펼침 상태 제공 | Enter와 스페이스로 펼침 및 접기, Esc로 닫은 뒤 버튼 초점 확인 |
 | 공통 탐색 | 본문 바로가기, 현재 메뉴, 계정 이름과 메뉴 상태, 초점 표시, 모바일 상단 메뉴와 하위 항목의 키보드 탐색 | 첫 Tab과 Enter로 본문 이동, 메뉴를 열고 Escape로 닫은 뒤 초점 복귀 확인 |
 | 메뉴 배치 | 최상위 드롭다운 단일 표시, 현재 경로 펼침, 중첩 목록과 필터 연결 | 방향키로 4단계 이동, Escape로 닫고 초점 복귀, 모바일 전환, 작성 중 배치 변경 확인 |
 | 로그인과 세션 | 오류 메시지를 입력란과 연결, 만료 2분 전 안내, 작은 화면의 연장 버튼 | 로그인 실패 후 오류 설명과 정정 동작 확인, 만료 직전 키보드로 시간 연장 |
@@ -39,7 +40,7 @@ npm run build
 npm test
 ```
 
-[접근성 검사](tests/accessibility.spec.js) 7개, [관리 기능 검사](tests/admin.spec.js) 8개, [메뉴와 대시보드 검사](tests/navigation.spec.js) 4개, [포털 메뉴 관리 검사](tests/menus.spec.js) 3개를 실행합니다. 접근성 검사만 실행하려면 빌드 후 `npx playwright test tests/accessibility.spec.js`를 사용하세요. 화면별 자동 위반과 추가 검토 항목, 보조 대비 검사값은 테스트 결과에 JSON으로 첨부합니다.
+[접근성 검사](tests/accessibility.spec.js) 7개, [관리 기능 검사](tests/admin.spec.js) 8개, [메뉴와 대시보드 검사](tests/navigation.spec.js) 5개, [포털 메뉴 관리 검사](tests/menus.spec.js) 3개를 실행합니다. 접근성 검사만 실행하려면 빌드 후 `npx playwright test tests/accessibility.spec.js`를 사용하세요. 화면별 자동 위반과 추가 검토 항목, 보조 대비 검사값은 테스트 결과에 JSON으로 첨부합니다.
 
 ## 실제 서비스 도입 전 확인할 사항
 

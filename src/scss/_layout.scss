@@ -13,9 +13,9 @@
 }
 .topbar {
   position: fixed;
-  inset: 0 0 auto;
+  inset: var(--masthead-height) 0 auto;
   z-index: 30;
-  height: var(--bar);
+  height: var(--topbar-height);
   padding-right: 3.1%;
   border-bottom: 1px solid var(--rule);
   background: white;
@@ -138,6 +138,8 @@ body:not(.top-nav) .crumbs {
   right: 0;
   top: calc(100% + 10px);
   width: 195px;
+  max-height: calc(100dvh - var(--bar) - 12px);
+  overflow-y: auto;
   background: white;
   box-shadow: 0 8px 32px #14294a1a;
   padding: 10px;

@@ -1,0 +1,117 @@
+body:not([data-page='login']) #krds-masthead {
+  position: fixed;
+  inset: 0 0 auto;
+}
+
+#krds-masthead {
+  --masthead-inset: var(--outer, 28px);
+  .inner {
+    max-width: none;
+    padding-inline: var(--masthead-inset);
+  }
+  .toggle-head .inner {
+    gap: 0 10px;
+    padding-block: 4px;
+  }
+  .masthead-example {
+    padding: 1px 5px;
+    border: 1px solid #9faebf;
+    border-radius: 4px;
+    color: #384c64;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .toggle-head .nuri-txt {
+    word-break: keep-all;
+    &::before {
+      flex-shrink: 0;
+    }
+  }
+  .toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    gap: 4px;
+    padding: 0 4px;
+    color: var(--primary);
+    font-size: 1.4rem;
+    font-weight: 600;
+    &::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      margin: -4px 3px 0 2px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg);
+    }
+    &[aria-expanded='true']::after {
+      transform: rotate(225deg);
+      margin-top: 4px;
+    }
+  }
+  .toggle-body {
+    height: auto;
+    max-height: 36dvh;
+    overflow: auto;
+    transition: none;
+    @media (max-height: 440px) {
+      max-height: 24dvh;
+    }
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+  .masthead-help {
+    gap: 6px;
+    padding-block: 8px 16px;
+    > li {
+      font-size: 1.5rem;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+  }
+  @media (max-width: 1200px) {
+    --masthead-inset: var(--outer, 20px);
+  }
+  @media (max-width: 680px) {
+    --masthead-inset: 14px;
+    .toggle-head .inner {
+      gap: 0 6px;
+    }
+    .toggle-head .nuri-txt,
+    .toggle-btn {
+      font-size: 1.3rem;
+    }
+    .toggle-head .nuri-txt {
+      gap: 5px;
+    }
+    .masthead-help > li {
+      font-size: 1.4rem;
+    }
+  }
+  @media (max-width: 520px) {
+    .toggle-head .inner {
+      display: grid;
+      grid-template-columns: auto 1fr;
+    }
+    .toggle-btn {
+      grid-column: 2;
+      justify-self: start;
+      margin-left: 24px;
+    }
+  }
+  @media (max-width: 350px) {
+    --masthead-inset: 9px;
+    .toggle-head .nuri-txt {
+      font-size: 1.25rem;
+      &::before {
+        width: 18px;
+      }
+    }
+    .toggle-btn {
+      margin-left: 18px;
+    }
+  }
+}

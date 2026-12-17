@@ -1,23 +1,24 @@
 import { createEditor } from './editor.js'
 import { bindDownloads } from './exports.js'
 import editorHTML from '../includes/rich-editor.html?raw'
+import mastheadHTML from '../includes/masthead.html?raw'
 import navHTML from '../includes/sidebar.html?raw'
 import downloadsHTML from '../includes/downloads.html?raw'
 import { $, $$, toast, confirmAction } from './ui.js'
 
 const samples = $$('.sample')
+const snippets = {
+  'sample-editor':
+    '<span id="body-label">내용</span><span id="length"></span>\n' +
+    editorHTML +
+    '\n<p hidden id="input-error"></p>',
+  'sample-masthead': mastheadHTML,
+  'sample-navigation': navHTML,
+  'sample-download': downloadsHTML,
+}
 for (const sample of samples) {
   const preview = $('.preview', sample)
-  const source =
-    preview.id === 'sample-editor'
-      ? '<span id="body-label">내용</span><span id="length"></span>\n' +
-        editorHTML +
-        '\n<p hidden id="input-error"></p>'
-      : preview.id === 'sample-navigation'
-        ? navHTML
-        : preview.id === 'sample-download'
-          ? downloadsHTML
-          : preview.innerHTML.trim().replace(/\n {10}/g, '\n')
+  const source = snippets[preview.id] ?? preview.innerHTML.trim().replace(/\n {10}/g, '\n')
   const pre = $('pre', sample)
   $('code', pre).textContent = source
   const show = $('.show-code', sample)
@@ -63,6 +64,11 @@ $$('.filters button').forEach(
       filter()
     }),
 )
+$('#sample-masthead button').onclick = () => {
+  const toggle = $('[data-action="masthead"]')
+  if ($('#masthead-body').hidden) toggle.click()
+  toggle.focus()
+}
 $('.btn-accordion').onclick = (e) => {
   const button = e.currentTarget
   const open = button.classList.toggle('active')

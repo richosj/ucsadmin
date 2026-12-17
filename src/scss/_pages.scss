@@ -173,7 +173,7 @@ main#content > .dialog {
     font-size: 1.45rem;
     text-align: center;
   }
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--masthead-height));
   display: flex;
   flex-direction: column;
   align-items: center;

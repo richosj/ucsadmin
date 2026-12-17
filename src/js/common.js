@@ -130,6 +130,35 @@ createIcons({
 $$('[data-brand]').forEach((el) => (el.textContent = settings.name))
 document.title += ' | ' + settings.name
 
+function setupMasthead() {
+  const masthead = $('#krds-masthead')
+  if (!masthead) return
+  const toggle = $('[data-action="masthead"]', masthead)
+  const help = $('#masthead-body', masthead)
+  function setExpanded(open) {
+    help.hidden = !open
+    toggle.setAttribute('aria-expanded', String(open))
+    $('.sr-only', toggle).textContent = open ? '닫힘' : '열림'
+  }
+  toggle.addEventListener('click', () => setExpanded(help.hidden))
+  masthead.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || help.hidden) return
+    setExpanded(false)
+    toggle.focus()
+  })
+
+  // 줄바꿈과 안내 펼침에 맞춰 고정 헤더, 메뉴, 본문의 시작 위치를 함께 조정한다.
+  function syncHeight() {
+    const height = masthead.getBoundingClientRect().height
+    document.documentElement.style.setProperty('--masthead-height', height + 'px')
+    if (help.scrollHeight > help.clientHeight) help.tabIndex = 0
+    else help.removeAttribute('tabindex')
+  }
+  syncHeight()
+  new ResizeObserver(syncHeight).observe(masthead)
+}
+setupMasthead()
+
 function loginPage() {
   end()
   location.replace('./login.html')

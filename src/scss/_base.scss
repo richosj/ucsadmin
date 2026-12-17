@@ -11,7 +11,9 @@
   --krds-light-color-button-primary-fill: var(--krds-color-light-primary-60);
   --krds-light-color-button-primary-fill-hover: var(--krds-color-light-primary-70);
   --side: 252px;
-  --bar: 72px;
+  --topbar-height: 72px;
+  --masthead-height: 0px;
+  --bar: calc(var(--masthead-height) + var(--topbar-height));
   --gap: 22px;
   --pad: 26px;
   --ink: #172237;
@@ -188,7 +190,7 @@ h2 {
 @media (max-width: 900px) {
   :root {
     --side: min(86vw, 285px);
-    --bar: 62px;
+    --topbar-height: 62px;
   }
 }
 @media (max-width: 600px) {

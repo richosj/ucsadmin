@@ -58,7 +58,7 @@ npm test
 | src/settings.html | 시스템 이름, 로그인 유지 시간, 문의 알림 |
 | src/profile.html | 로그인한 관리자 이름과 이메일 수정 |
 | [src/menus.html](https://richosj.github.io/ucsadmin-demo/menus.html) | 시스템 관리 → 포털 메뉴 관리. 최고관리자 전용 메뉴 및 권한 관리 시연 |
-| src/guide.html | 컴포넌트 예제 17개, 분류와 클래스 검색, HTML 보기·복사 |
+| src/guide.html | 컴포넌트 예제 18개, 분류와 클래스 검색, HTML 보기·복사 |
 
 목록의 이름 또는 제목을 누르면 상세 페이지로 이동합니다. 등록과 수정은 별도 HTML을 사용하고, 삭제 확인은 상세 화면 안에서 진행합니다. 상세에서 목록으로 돌아올 때 검색 조건과 페이지 번호를 유지합니다. 최고관리자는 모든 메뉴, 운영관리자는 회원 및 콘텐츠 관련 기능, 조회 전용 관리자는 목록 조회 및 엑셀·CSV 다운로드를 시연할 수 있습니다. 기본 체험 계정의 아이디·비밀번호·권한·상태는 고정했습니다.
 
@@ -101,7 +101,8 @@ npm test
 
 - include 파일은 `src/includes/`에 둡니다. 파일명은 영문, 숫자, 밑줄, 하이픈과 확장자 .html을 사용합니다.
 - `{{page}}`는 확장자를 제외한 파일명이고 `{{title}}`은 페이지의 title 요소 내용입니다.
-- `header.html`에 `sidebar.html`과 `brand.html`이 포함됩니다. 공통 알림과 확인 대화상자는 `common.html`에 있습니다.
+- `header.html`에는 `masthead.html`, `brand.html`, `sidebar.html`이 포함됩니다. 로그인도 같은 [마스트헤드](src/includes/masthead.html)를 불러옵니다. 공통 알림과 확인 대화상자는 `common.html`에 있습니다.
+- 공식 누리집 안내에는 데모임을 알리는 ‘예시’ 표시가 있습니다. 실제 서비스에 적용하기 전에 운영 기관과 안내 문구 및 사용 여부를 확인하세요. 펼침 동작은 `src/js/common.js`의 `setupMasthead`, 스타일은 `src/scss/_masthead.scss`에서 관리합니다.
 - 사이드바 링크를 `<a href="./sample.html" data-nav>새 화면</a>` 형식으로 추가하면 해당 화면에서 aria-current 속성이 지정됩니다.
 - `src/scss/style.scss`에서 KRDS 공식 스타일을 불러온 뒤 기본, 레이아웃, 대시보드, 관리 화면 스타일을 순서대로 합칩니다.
 - `src/js/common.js`에서 공통 메뉴, 알림, 세션 타이머, Lucide 아이콘을 초기화합니다. 아이콘을 추가할 때 import와 createIcons 목록에 등록하세요.
