@@ -9,6 +9,8 @@ test('공통 마스트헤드 표시와 모바일 키보드 탐색', async ({ pag
     await page.goto(path)
     await expect(page).toHaveURL(path)
     await expect(masthead).toHaveCount(1)
+    await expect(masthead).toHaveAccessibleName('공식 누리집 안내')
+    await expect(masthead).not.toContainText('예시')
     await expect(toggle).toBeVisible()
     await expect(toggle).toHaveAttribute('aria-controls', 'masthead-body')
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')

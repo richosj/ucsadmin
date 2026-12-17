@@ -13,15 +13,6 @@ body:not([data-page='login']) #krds-masthead {
     gap: 0 10px;
     padding-block: 4px;
   }
-  .masthead-example {
-    padding: 1px 5px;
-    border: 1px solid #9faebf;
-    border-radius: 4px;
-    color: #384c64;
-    font-size: 1.2rem;
-    font-weight: 600;
-    line-height: 1.35;
-  }
   .toggle-head .nuri-txt {
     word-break: keep-all;
     &::before {
@@ -93,25 +84,11 @@ body:not([data-page='login']) #krds-masthead {
   }
   @media (max-width: 520px) {
     .toggle-head .inner {
-      display: grid;
-      grid-template-columns: auto 1fr;
+      flex-direction: column;
+      align-items: flex-start;
     }
     .toggle-btn {
-      grid-column: 2;
-      justify-self: start;
       margin-left: 24px;
-    }
-  }
-  @media (max-width: 350px) {
-    --masthead-inset: 9px;
-    .toggle-head .nuri-txt {
-      font-size: 1.25rem;
-      &::before {
-        width: 18px;
-      }
-    }
-    .toggle-btn {
-      margin-left: 18px;
     }
   }
 }

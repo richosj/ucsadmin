@@ -114,7 +114,7 @@ npm test
 - include 파일은 `src/includes/`에 둡니다. 파일명은 영문, 숫자, 밑줄, 하이픈과 확장자 .html을 사용합니다.
 - `{{page}}`는 확장자를 제외한 파일명이고 `{{title}}`은 페이지의 title 요소 내용입니다.
 - `header.html`에는 `masthead.html`, `brand.html`, `sidebar.html`이 포함됩니다. 로그인도 같은 [마스트헤드](src/includes/masthead.html)를 불러옵니다. 공통 알림과 확인 대화상자는 `common.html`에 있습니다.
-- 공식 누리집 안내에는 데모임을 알리는 ‘예시’ 표시가 있습니다. 실제 서비스에 적용하기 전에 운영 기관과 안내 문구 및 사용 여부를 확인하세요. 펼침 동작은 `src/js/common.js`의 `setupMasthead`, 스타일은 `src/scss/_masthead.scss`에서 관리합니다.
+- 공식 누리집 안내를 실제 서비스에 적용하기 전에 운영 기관과 안내 문구 및 사용 여부를 확인하세요. 펼침 동작은 `src/js/common.js`의 `setupMasthead`, 스타일은 `src/scss/_masthead.scss`에서 관리합니다.
 - 사이드바 링크를 `<a href="./sample.html" data-nav>새 화면</a>` 형식으로 추가하면 해당 화면에서 aria-current 속성이 지정됩니다.
 - `src/scss/style.scss`에서 KRDS 공식 스타일을 불러온 뒤 기본, 레이아웃, 대시보드, 관리 화면 스타일을 순서대로 합칩니다.
 - `src/js/common.js`에서 공통 메뉴, 알림, 세션 타이머, Lucide 아이콘을 초기화합니다. 아이콘을 추가할 때 import와 createIcons 목록에 등록하세요.
