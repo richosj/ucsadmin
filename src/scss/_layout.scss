@@ -23,13 +23,6 @@
     width: var(--side);
     padding-left: 28px;
   }
-  #menu-btn {
-    margin-left: 26px;
-    svg {
-      width: 24px;
-      height: 24px;
-    }
-  }
 }
 .brand {
   font-size: 2.35rem;
@@ -43,6 +36,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+}
+body:not(.top-nav) .crumbs {
+  margin-left: clamp(26px, 3vw, 56px);
+  padding-left: 0;
+  border-left: 0;
 }
 .crumbs {
   gap: 11px;
@@ -235,12 +233,6 @@ main#content {
   gap: 10px;
   min-width: 0;
 }
-.collapsed .sidebar {
-  display: none;
-}
-.collapsed main#content {
-  margin-left: 0;
-}
 .scrim {
   position: fixed;
   inset: 0;
@@ -257,9 +249,6 @@ main#content {
   .topbar .mast {
     padding-left: 20px;
   }
-  .topbar #menu-btn {
-    margin-left: 16px;
-  }
 }
 @media (max-width: 900px) {
   main#content {
@@ -269,11 +258,7 @@ main#content {
   .topbar {
     .mast {
       width: auto;
-      padding-left: 10px;
-    }
-    #menu-btn {
-      order: -1;
-      margin-left: 12px;
+      padding-left: 20px;
     }
   }
   .brand {
@@ -301,10 +286,7 @@ main#content {
     padding-inline: 14px;
   }
   .topbar .mast {
-    padding-left: 4px;
-  }
-  .topbar #menu-btn {
-    margin-left: 6px;
+    padding-left: 14px;
   }
   .popup#alerts {
     right: -52px;

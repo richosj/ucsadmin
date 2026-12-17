@@ -1,6 +1,5 @@
 import {
   createIcons,
-  Menu,
   PanelLeft,
   PanelTop,
   FolderOpen,
@@ -73,7 +72,6 @@ import {
 const page = document.body.dataset.page
 createIcons({
   icons: {
-    Menu,
     PanelLeft,
     PanelTop,
     FolderOpen,

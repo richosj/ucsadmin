@@ -1,10 +1,9 @@
 import { $, $$ } from './ui.js'
 
-// 같은 HTML 트리를 데스크톱 좌측형, 상단형, 좁은 화면의 서랍형으로 표시한다.
+// 900px 이하에서는 두 배치 모두 상단 메뉴를 사용한다.
 export function setupNavigation(page, closePopups) {
   const narrow = matchMedia('(max-width: 900px)')
-  const drawer = $('#sidebar')
-  const menu = $('#menu-btn')
+  const sidebar = $('#sidebar')
   const tree = $('.nav-tree')
   const switcher = $('.layout-switch')
   const mask = $('.scrim')
@@ -59,7 +58,7 @@ export function setupNavigation(page, closePopups) {
     }
     expand(button, open)
     if (open && !(horizontal && levelOne.includes(button))) {
-      const panel = horizontal ? button.closest('.nav-panel') : drawer
+      const panel = horizontal ? button.closest('.nav-panel') : sidebar
       const items = visible(branch(button))
       const last = items.at(-1)
       if (
@@ -96,26 +95,9 @@ export function setupNavigation(page, closePopups) {
   }
   document.addEventListener('ucs:filter', selectCurrent)
 
-  function showDrawer(open) {
-    const modal = narrow.matches && open
-    const wasInside = drawer.contains(document.activeElement)
-    for (const el of $$('.utilities, .mast, .skip, main')) el.inert = modal
-    document.body.classList.toggle('drawer-open', modal)
-    document.body.classList.toggle('collapsed', !open)
-    mask.hidden = !modal
-    drawer.inert = !open
-    menu.setAttribute('aria-expanded', String(open))
-    menu.setAttribute('aria-label', open ? '메뉴 접기' : '메뉴 열기')
-    if (modal) {
-      closePopups()
-      const selected = active?.getClientRects().length ? active : $('.on-path', tree) || roots[0]
-      selected.focus()
-    } else if (!open && wasInside) menu.focus()
-    else if (open && !horizontal) reveal(active, drawer)
-  }
   function renderLayout() {
     closeDropdown()
-    horizontal = layout === 'top' && !narrow.matches
+    horizontal = layout === 'top' || narrow.matches
     document.body.dataset.layout = layout
     document.body.classList.toggle('top-nav', horizontal)
     sessionStorage.setItem('ucs.layout', layout)
@@ -123,7 +105,7 @@ export function setupNavigation(page, closePopups) {
       choice.setAttribute('aria-pressed', String(choice.dataset.layoutChoice === layout))
     for (const home of $$('.brand, .crumbs a, [data-home]'))
       home.href = layout === 'top' ? './top.html' : './index.html'
-    if (narrow.matches) $('nav', drawer).prepend(switcher)
+    if (narrow.matches) $('.compact-session').after(switcher)
     else $('.utilities').prepend(switcher)
     for (const button of branches) {
       const saved = sessionStorage.getItem('ucs.tree.' + branch(button).id)
@@ -136,33 +118,20 @@ export function setupNavigation(page, closePopups) {
     active?.removeAttribute('aria-current')
     active = null
     selectCurrent()
-    showDrawer(horizontal || (!narrow.matches && sessionStorage.getItem('ucs.collapsed') !== 'true'))
+    if (!horizontal) reveal(active, sidebar)
   }
   switcher.onclick = (event) => {
     const button = event.target.closest('[data-layout-choice]')
     if (!button || button.dataset.layoutChoice === layout) return
     layout = button.dataset.layoutChoice
-    if (layout === 'side') sessionStorage.removeItem('ucs.collapsed')
     if (isDashboard) {
       location.assign(layout === 'top' ? './top.html' : './index.html')
       return
     }
     renderLayout()
-    if (narrow.matches) showDrawer(true)
-    else button.focus()
+    button.focus()
   }
-  menu.onclick = () => {
-    const open = drawer.inert
-    showDrawer(open)
-    if (!narrow.matches) sessionStorage.setItem('ucs.collapsed', String(!open))
-  }
-  mask.onclick = () => {
-    if (dropdown) closeDropdown(true)
-    else {
-      showDrawer(false)
-      menu.focus()
-    }
-  }
+  mask.onclick = () => closeDropdown(true)
   narrow.onchange = renderLayout
   renderLayout()
 
@@ -173,23 +142,7 @@ export function setupNavigation(page, closePopups) {
     })
   document.addEventListener('keydown', (event) => {
     if ($('dialog[open]')) return
-    if (narrow.matches && !drawer.inert) {
-      if (event.key === 'Tab') {
-        const last = $('.logout')
-        if (event.shiftKey && document.activeElement === menu) {
-          event.preventDefault()
-          last.focus()
-        }
-        if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault()
-          menu.focus()
-        }
-      }
-      if (event.key === 'Escape') {
-        showDrawer(false)
-        menu.focus()
-      }
-    } else if (event.key === 'Escape' && dropdown) closeDropdown(true)
+    if (event.key === 'Escape' && dropdown) closeDropdown(true)
   })
   tree.addEventListener('keydown', (event) => {
     const item = event.target.closest('a,button')

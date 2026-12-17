@@ -71,7 +71,7 @@ npm test
 
 ## 메뉴 배치와 단계 추가
 
-- 대시보드에서 **좌측형**과 **상단형** 버튼으로 두 HTML 사이를 이동합니다. 다른 화면에서는 작성 중인 입력을 유지한 채 배치만 전환합니다. 선택한 배치와 펼친 항목은 탭별로 기억합니다. 900px 이하에서는 메뉴 버튼을 누르면 좌측형은 옆에서, 상단형은 헤더 아래에서 열립니다.
+- 대시보드에서 **좌측형**과 **상단형** 버튼으로 두 HTML 사이를 이동합니다. 다른 화면에서는 작성 중인 입력을 유지한 채 배치만 전환합니다. 선택한 배치와 펼친 항목은 탭별로 기억합니다. 900px 이하에서는 두 배치 모두 상단에 주 메뉴를 항상 표시합니다. 계정 메뉴에서 데스크톱 배치를 바꿀 수 있습니다.
 - [공통 메뉴](src/includes/sidebar.html) 하나에서 두 배치를 수정합니다. 최상위는 링크 또는 펼침 버튼으로 구성합니다. 버튼의 `aria-controls`에는 같은 항목의 하위 목록 ID를 지정하고, `aria-expanded="false"`인 하위 목록에는 `hidden`을 붙입니다. 최상위 그룹에는 제목과 목록을 담는 `.nav-panel`을 두고, 그 아래는 중첩된 `ul`을 사용합니다.
 - 3단계는 회원 관리 → 상태별 조회 → 휴면 회원에서, 4단계는 시스템 관리 → 활동 이력 → 접속 이력 → 로그인 이력에서 확인할 수 있습니다. [KRDS 메인 메뉴 지침](https://www.krds.go.kr/html/site/component/component_03_02.html)은 최대 3수준을 권장합니다. 4단계는 내부 관리자용 확장 예시입니다. 상단에는 드롭다운 하나만 열고, 깊은 단계는 같은 영역 안에서 펼칩니다.
 - [메뉴 동작](src/js/navigation.js)과 [메뉴 스타일](src/scss/_navigation.scss)을 분리했습니다. `data-edit`는 편집 가능 계정, `data-super`는 최고관리자용 항목입니다. 메뉴를 숨길 때는 해당 `li`에 표시합니다. 접근 권한은 실제 서비스의 서버에서도 검증해야 합니다.
@@ -129,6 +129,6 @@ npm test
 
 ## 출처
 
-- 행정안전부 [대한민국 디자인 시스템 KRDS](https://www.krds.go.kr/) 및 [KRDS HTML Component Kit](https://github.com/KRDS-uiux/krds-uiux) 1.1.0의 디자인 토큰, 태극기 아이콘(ico_flag.svg), Pretendard GOV 글꼴, 버튼, 입력, 선택, 배지, 표, 아코디언 등을 사용했습니다. 공식 마크업 예시는 `node_modules/krds-uiux/html/code/`에 있습니다.
+- 행정안전부 [대한민국 디자인 시스템 KRDS](https://www.krds.go.kr/) 및 [KRDS HTML Component Kit](https://github.com/KRDS-uiux/krds-uiux) 1.1.0의 디자인 토큰, 원형 태극 심벌(`ico_logo_krds.svg`에서 심벌만 사용), Pretendard GOV 글꼴, 버튼, 입력, 선택, 배지, 표, 아코디언 등을 사용했습니다. 공식 마크업 예시는 `node_modules/krds-uiux/html/code/`에 있습니다.
 - 아이콘은 [Lucide](https://lucide.dev/)를 사용했습니다. 출처 자료는 `src/public/licenses/`에 포함되어 있습니다.
 - 서식 편집기에는 [Quill](https://quilljs.com/), 엑셀 다운로드에는 [write-excel-file](https://www.npmjs.com/package/write-excel-file)을 사용했습니다. 두 기능은 관리자 화면용 확장 예제입니다.

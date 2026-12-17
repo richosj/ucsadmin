@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test'
 
 test('좌측 트리 펼침 상태, 3단계 필터 연동과 4단계 경로', async ({ page }) => {
   await page.goto('/')
+  await expect(page.locator('#menu-btn')).toHaveCount(0)
+  await expect(page.locator('#sidebar')).toBeVisible()
   const current = page.locator('.nav-tree [aria-current]')
   await page.click('[aria-controls=nav-status]')
   await page.click('#nav-status a[href$="휴면"]')
@@ -63,10 +65,11 @@ test('메뉴 두 유형의 크기 전환과 가이드 예시', async ({ page }) 
   await page.goto('/top.html')
   for (const width of [1366, 1201, 1101, 901, 900, 390, 320, 1280]) {
     await page.setViewportSize({ width, height: 740 })
-    const mobile = width <= 900
-    await expect(page.locator('#menu-btn')).toBeVisible({ visible: mobile })
-    if (mobile) await page.click('#menu-btn')
+    await expect(page.locator('#menu-btn')).toHaveCount(0)
+    await expect(page.locator('#account .layout-switch')).toHaveCount(width <= 900 ? 1 : 0)
+    await expect(page.locator('.nav-tree')).toBeVisible()
     await page.click('[aria-controls=nav-system]')
+    await expect(page.locator('#nav-system')).toBeVisible()
     const bad = await page.evaluate(() =>
       [
         ...document.querySelectorAll(

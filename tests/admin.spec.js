@@ -161,12 +161,11 @@ test('설정 저장 및 조회 전용 권한', async ({ page }) => {
 test('모바일 메뉴, 공지사항 상세와 가이드 예제', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-  await page.click('#menu-btn')
+  await page.click('[aria-controls=nav-service]')
   await page.click('[data-nav][href="./notices.html"]')
   await page.locator('.link-cell').first().click()
   await expect(page.locator('h1')).toHaveText('공지사항 상세')
   await expect(page.locator('#notice-body')).toContainText('정기 점검')
-  await page.click('#menu-btn')
   await page.click('[href="./guide.html"][data-nav]')
   await page.getByRole('button', { name: '피드백', exact: true }).click()
   await expect(page.locator('.sample:visible')).toHaveCount(2)
