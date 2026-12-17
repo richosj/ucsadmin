@@ -8,8 +8,9 @@ const hints = {
 
 const nameOf = (row) => row.querySelector('.node-name').textContent.trim()
 
-// 행을 다시 그려도 유지되도록 트리에서 포인터 이벤트를 위임받는다.
-export function setupDrag(container, { canMove, move, notify }) {
+// 트리는 깊이 변경을 허용하고, 일반 목록은 항목의 앞뒤로만 이동한다.
+export function setupDrag(container, { canMove, move, notify, tree = true }) {
+  const scroller = tree ? container : document.scrollingElement
   let drag
   let frame
   let suppressClick = false
@@ -39,16 +40,17 @@ export function setupDrag(container, { canMove, move, notify }) {
     const { source, x, y, startX, ghost } = drag
     const dx = x - startX
     const bounds = source.getBoundingClientRect()
-    let row = document.elementFromPoint(x, y)?.closest('.menu-node[data-id]')
+    let row = document.elementFromPoint(x, y)?.closest('[data-id]')
     let position
     // 왼쪽 가장자리의 손잡이는 내어쓰기를 할 때 목록 경계를 조금 넘어갈 수 있다.
-    if (y >= bounds.top && y < bounds.bottom && x >= bounds.left - 60 && x <= bounds.right) {
+    if (tree && y >= bounds.top && y < bounds.bottom && x >= bounds.left - 60 && x <= bounds.right) {
       row = source
       if (Math.abs(dx) >= 24) position = dx > 0 ? 'indent' : 'outdent'
     } else if (row && container.contains(row) && row !== source) {
       const rect = row.getBoundingClientRect()
       const ratio = (y - rect.top) / rect.height
-      position = ratio < 0.25 ? 'before' : ratio > 0.75 ? 'after' : 'inside'
+      if (tree) position = ratio < 0.25 ? 'before' : ratio > 0.75 ? 'after' : 'inside'
+      else position = ratio < 0.5 ? 'before' : 'after'
     }
     if (row !== drag.target || position !== drag.position) markTarget(row, position)
     const left = Math.max(8, Math.min(x + 14, innerWidth - ghost.offsetWidth - 8))
@@ -60,16 +62,20 @@ export function setupDrag(container, { canMove, move, notify }) {
     frame = null
     const { x, y, source } = drag
     const bounds = container.getBoundingClientRect()
-    const top = Math.max(0, bounds.top)
+    const header = tree
+      ? 0
+      : document.querySelector('.top-nav .sidebar, body:not(.top-nav) .topbar').getBoundingClientRect()
+          .bottom
+    const top = Math.max(header, bounds.top)
     const bottom = Math.min(innerHeight, bounds.bottom)
     if (x < bounds.left || x > bounds.right || y < top - 20 || y > bottom + 20) return
     if (drag.target === source) return
     const edge = Math.min(32, (bottom - top) / 4)
     const delta = Math.max(0, y - bottom + edge) - Math.max(0, top + edge - y)
     if (!delta) return
-    const old = container.scrollTop
-    container.scrollTop += Math.sign(delta) * Math.ceil(Math.abs(delta) / 4)
-    if (old === container.scrollTop) return
+    const old = scroller.scrollTop
+    scroller.scrollTop += Math.sign(delta) * Math.ceil(Math.abs(delta) / 4)
+    if (old === scroller.scrollTop) return
     locate()
     frame = requestAnimationFrame(autoScroll)
   }
@@ -99,7 +105,7 @@ export function setupDrag(container, { canMove, move, notify }) {
     suppressClick = false
     const handle = event.target.closest('.drag-handle')
     if (!handle || handle.disabled) return
-    const source = handle.closest('.menu-node[data-id]')
+    const source = handle.closest('[data-id]')
     if (!source) return
     const { pointerId, clientX: startX, clientY: startY } = event
     handle.setPointerCapture(pointerId)

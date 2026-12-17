@@ -58,6 +58,8 @@ export function badge(status) {
       답변완료: 'primary',
       중요: 'danger',
       공개: 'success',
+      '노출 중': 'success',
+      예약: 'primary',
       정상: 'success',
       이용정지: 'danger',
     }[status] || 'gray'

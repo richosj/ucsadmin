@@ -1,0 +1,243 @@
+.popup-results {
+  // 좌측 메뉴 유무에 따라 달라지는 실제 목록 너비를 기준으로 배치한다.
+  container: popup-list / inline-size;
+  .list-head {
+    margin-bottom: 10px;
+  }
+  .helper {
+    margin-bottom: 18px;
+    word-break: keep-all;
+  }
+  .popup-table {
+    width: 100%;
+    font-size: 1.5rem;
+    th,
+    td {
+      vertical-align: middle;
+      text-align: center;
+      border-bottom: 1px solid var(--rule);
+      &:nth-child(2),
+      &:nth-child(3) {
+        text-align: left;
+      }
+    }
+    th {
+      background: var(--bg);
+      padding: 13px 10px;
+      font-weight: 600;
+      &:first-child {
+        width: 10rem;
+      }
+      &:nth-child(3) {
+        width: clamp(16rem, 17cqi, 25rem);
+      }
+      &:nth-child(4) {
+        width: clamp(8.5rem, 10cqi, 15rem);
+      }
+      &:nth-child(5) {
+        width: clamp(11.5rem, 13cqi, 18rem);
+      }
+      &:last-child {
+        width: clamp(15.5rem, 17cqi, 22rem);
+      }
+    }
+    td {
+      padding: 16px 10px;
+    }
+  }
+  .popup-item:hover {
+    background: #f8faff;
+  }
+  .popup-order {
+    > div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-order] {
+      min-width: 2rem;
+    }
+    button {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      color: var(--sub);
+      border-radius: 5px;
+      &:enabled:hover {
+        background: #eaf2ff;
+        color: var(--primary);
+      }
+      &:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+    .drag-handle {
+      height: 44px;
+    }
+    .order-arrows {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+  }
+  .popup-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 1.6rem;
+    word-break: keep-all;
+    img {
+      flex: none;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--bg);
+    }
+    > span {
+      min-width: 0;
+    }
+  }
+  .popup-file {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 4px;
+    color: var(--sub);
+    font-size: 1.35rem;
+    font-weight: 400;
+  }
+  .popup-period {
+    color: var(--sub);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.45rem;
+    line-height: 1.7;
+    time:last-child {
+      display: block;
+    }
+  }
+  .popup-control {
+    label {
+      min-height: 36px;
+      font-size: 1.45rem;
+    }
+    input:focus-visible + label {
+      outline: 3px solid var(--krds-color-light-primary-70);
+      outline-offset: 2px;
+    }
+    .switch-label {
+      min-width: 4rem;
+      text-align: left;
+    }
+  }
+  .popup-links {
+    white-space: nowrap;
+    .krds-btn {
+      padding-inline: 10px;
+      font-size: 1.45rem;
+      + .krds-btn {
+        margin-left: 3px;
+      }
+    }
+  }
+
+  @container popup-list (max-width: 86rem) {
+    .popup-table {
+      &,
+      tbody {
+        display: block;
+      }
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      td {
+        padding: 0;
+        min-width: 0;
+        border: 0;
+        &:first-child {
+          grid-area: order;
+        }
+        &:nth-child(2) {
+          grid-area: title;
+        }
+      }
+    }
+    .popup-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        'order title status control'
+        'order period links links';
+      align-items: center;
+      gap: 12px 20px;
+      padding-block: 18px;
+      border-top: 1px solid var(--rule);
+    }
+    .popup-status {
+      grid-area: status;
+      justify-self: end;
+    }
+    .popup-control {
+      grid-area: control;
+    }
+    .popup-links {
+      grid-area: links;
+      justify-self: end;
+    }
+    .popup-period {
+      grid-area: period;
+      time:last-child {
+        display: inline;
+      }
+    }
+  }
+
+  @container popup-list (max-width: 62rem) {
+    .popup-item {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        'order order status'
+        'title title title'
+        'period period period'
+        'control links links';
+      gap: 10px;
+    }
+    .popup-order {
+      justify-self: start;
+      [data-order]::after {
+        content: '번';
+      }
+      .order-arrows {
+        flex-direction: row;
+        margin-left: 6px;
+      }
+      button {
+        width: 36px;
+        height: 36px;
+        background: var(--bg);
+      }
+    }
+    .popup-title {
+      gap: 12px;
+      img {
+        width: 80px;
+        height: 60px;
+      }
+    }
+    .popup-period time:last-child {
+      display: block;
+    }
+  }
+}

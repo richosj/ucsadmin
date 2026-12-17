@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <link rel="stylesheet" href="./scss/popups.scss">
+  <title>메인 팝업 등록</title>
+</head>
+<body data-page="{{page}}">
+  <include src="header.html"></include>
+  <main id="content">
+    <div class="page-head popup-head">
+      <h1>{{title}}</h1>
+      <a href="./popups.html" class="more" data-list><i data-lucide="arrow-left"></i>목록으로</a>
+    </div>
+    <include src="popup-form.html"></include>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/popup.js"></script>
+</body>
+</html>

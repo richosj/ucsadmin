@@ -52,6 +52,10 @@ test('모든 화면과 모바일 폭 확인', async ({ page }) => {
     'notice-write',
     'notice-edit',
     'notice-read',
+    'popups',
+    'popup-write',
+    'popup-edit',
+    'popup-read',
     'statistics',
     'logs',
     'login',
@@ -156,6 +160,15 @@ test('설정 저장 및 조회 전용 권한', async ({ page }) => {
   await expect(page.locator('#new')).toBeHidden()
   await page.locator('.link-cell').first().click()
   await expect(page.locator('#edit-notice')).toBeHidden()
+  await page.goto('/popup-write.html')
+  await expect(page).toHaveURL(/popups.html/)
+  await expect(page.locator('#new')).toBeHidden()
+  await expect(page.locator('.popup-item input').first()).toBeDisabled()
+  await page.goto('/popup-edit.html?id=1')
+  await expect(page).toHaveURL(/popup-read.html/)
+  await expect(page.locator('#preview-image')).toBeVisible()
+  await expect(page.locator('#edit-popup')).toBeHidden()
+  await expect(page.locator('#delete-popup')).toBeHidden()
 })
 
 test('모바일 메뉴, 공지사항 상세와 가이드 예제', async ({ page }) => {

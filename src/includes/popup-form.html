@@ -1,0 +1,58 @@
+<div class="popup-workspace">
+  <form class="panel" id="popup-form" novalidate>
+    <div class="panel-head">
+      <h2>팝업 정보</h2>
+      <span><b class="required">*</b> 필수 입력</span>
+    </div>
+    <div class="popup-fields">
+      <div>
+        <label for="popup-title">제목 <b class="required">*</b></label>
+        <input id="popup-title" class="krds-input medium" name="title" required maxlength="100" placeholder="관리용 팝업 제목을 입력하세요">
+      </div>
+      <div>
+        <label for="popup-upload">팝업 이미지 <b class="required">*</b></label>
+        <div class="popup-drop">
+          <input id="popup-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="upload-help selected-image">
+          <label for="popup-upload" class="krds-btn tertiary small"><i data-lucide="image-up"></i>이미지 선택</label>
+          <span id="upload-help">JPG, PNG, GIF, WebP · 최대 5MB</span>
+        </div>
+        <div class="popup-file-line">
+          <span id="selected-image" aria-live="polite">이미지를 끌어 놓거나 선택하세요.</span>
+          <button type="button" id="remove-image" hidden>이미지 삭제</button>
+          <a class="preview-jump" href="#preview-title">미리보기</a>
+        </div>
+      </div>
+      <div>
+        <label for="popup-alt">대체 텍스트 <b class="required">*</b></label>
+        <textarea class="krds-input medium" id="popup-alt" name="alt" rows="2" required maxlength="1000" placeholder="이미지에 담긴 주요 내용을 입력하세요"></textarea>
+      </div>
+      <div>
+        <label for="popup-url">연결 주소 <span class="helper">(선택)</span></label>
+        <input id="popup-url" class="krds-input medium" name="url" inputmode="url" maxlength="2048" placeholder="https:// 또는 /로 시작하는 주소">
+      </div>
+      <div class="popup-schedule">
+        <div>
+          <label for="popup-start">노출 시작 <b class="required">*</b></label>
+          <input type="datetime-local" id="popup-start" name="start" class="krds-input medium" required>
+        </div>
+        <div>
+          <label for="popup-end">노출 종료 <b class="required">*</b></label>
+          <input type="datetime-local" id="popup-end" name="end" class="krds-input medium" required>
+        </div>
+      </div>
+      <div class="popup-setting">
+        <div class="krds-form-toggle-switch">
+          <input id="popup-enabled" name="enabled" type="checkbox" checked aria-describedby="enabled-help">
+          <label for="popup-enabled"><span class="switch-toggle"><i></i></span>노출</label>
+        </div>
+        <p class="helper" id="enabled-help">설정한 기간에만 노출됩니다.</p>
+      </div>
+    </div>
+    <p class="popup-error" id="popup-error" role="alert" hidden></p>
+    <div class="actions">
+      <a href="./popups.html" id="cancel" class="krds-btn tertiary medium">취소</a>
+      <button type="submit" class="krds-btn primary medium" id="save-popup">등록</button>
+    </div>
+  </form>
+  <include src="popup-preview.html"></include>
+</div>

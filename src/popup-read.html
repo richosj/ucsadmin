@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <include src="head.html"></include>
+  <link rel="stylesheet" href="./scss/popups.scss">
+  <title>메인 팝업 상세</title>
+</head>
+<body data-page="{{page}}">
+  <include src="header.html"></include>
+  <main id="content">
+    <div class="page-head popup-head">
+      <h1>{{title}}</h1>
+      <a href="./popups.html" class="more" data-list><i data-lucide="arrow-left"></i>목록으로</a>
+    </div>
+    <div class="popup-workspace">
+      <section class="panel popup-detail">
+        <h2 id="popup-title"></h2>
+        <dl>
+          <div><dt>노출 설정</dt><dd id="popup-enabled"></dd></div>
+          <div><dt>노출 시작</dt><dd id="popup-start"></dd></div>
+          <div><dt>노출 종료</dt><dd id="popup-end"></dd></div>
+          <div><dt>이미지 파일</dt><dd id="selected-image"></dd></div>
+          <div><dt>대체 텍스트</dt><dd id="popup-alt"></dd></div>
+          <div><dt>연결 주소</dt><dd id="popup-url"></dd></div>
+        </dl>
+      </section>
+      <include src="popup-preview.html"></include>
+    </div>
+    <div class="notice-actions">
+      <a href="./popups.html" class="krds-btn tertiary medium" data-list><i data-lucide="list"></i>목록</a>
+      <div data-edit>
+        <button type="button" id="delete-popup" class="krds-btn tertiary medium" aria-expanded="false" aria-controls="delete-area"><i data-lucide="trash-2"></i>삭제</button>
+        <a class="krds-btn primary medium" id="edit-popup"><i data-lucide="pencil"></i>수정</a>
+      </div>
+    </div>
+    <section class="panel delete-area" id="delete-area" hidden>
+      <div><h2>이 팝업을 삭제하시겠습니까?</h2><p>등록한 이미지와 노출 설정이 함께 삭제됩니다.</p></div>
+      <div>
+        <button type="button" class="krds-btn tertiary small" id="cancel-delete">취소</button>
+        <button type="button" class="krds-btn primary small" id="confirm-delete">삭제 확인</button>
+      </div>
+    </section>
+  </main>
+  <include src="common.html"></include>
+  <script type="module" src="./js/popup.js"></script>
+</body>
+</html>

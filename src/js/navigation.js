@@ -78,7 +78,7 @@ export function setupNavigation(page, closePopups) {
     const group = { member: 'members', notice: 'notices', inquiry: 'inquiries', admin: 'admins' }[
       page.split('-')[0]
     ]
-    const route = group && !page.endsWith('-write') ? group : page
+    const route = page.startsWith('popup-') ? 'popups' : group && !page.endsWith('-write') ? group : page
     const status = new URLSearchParams(location.search).get('status')
     const path = './' + route + '.html'
     const find = (href) => links.find((a) => a.getAttribute('href') === href)

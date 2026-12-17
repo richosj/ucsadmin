@@ -1,4 +1,4 @@
-#menu-tree .drag-handle {
+.drag-handle {
   touch-action: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -11,7 +11,8 @@
   user-select: none;
   cursor: grabbing !important;
 }
-#menu-tree .menu-node {
+#menu-tree .menu-node,
+#popup-list .popup-item {
   &.drag-source {
     background-color: #f1f5fb;
   }
